@@ -72,7 +72,7 @@ function VokaTab({
   if (loading) return <div style={{ padding: 12 }}>Lade Karten…</div>;
 
   return (
-    <div style={{ padding: 12 }}>
+    <div style={{ padding: 100 }}>
       <div style={{ marginBottom: 8 }}>{cards.length} Karten</div>
       <div style={{ display: "grid", gap: 20 }}>
         {cards.map(c => (

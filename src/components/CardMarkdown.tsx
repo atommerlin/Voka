@@ -27,7 +27,7 @@ export default function CardMarkdown({ app, view, card, clickCount, onReveal }: 
     (async () => {
       if (!qRef.current) return;
       qRef.current.replaceChildren();
-      const md = `**Q:** ${card.q}`;
+      const md = `${card.q}`;
       if (!stop) await MarkdownRenderer.render(app, md, qRef.current, card.file, view);
     })();
     return () => { stop = true; };
@@ -40,7 +40,7 @@ export default function CardMarkdown({ app, view, card, clickCount, onReveal }: 
     (async () => {
       if (!aRef.current) return;
       aRef.current.replaceChildren();
-      const md = `**A:**\n${card.a}`;
+      const md = `\n---\n${card.a}`;
       if (!stop) await MarkdownRenderer.render(app, md, aRef.current, card.file, view);
     })();
     return () => { stop = true; };
@@ -52,7 +52,12 @@ export default function CardMarkdown({ app, view, card, clickCount, onReveal }: 
       style={{
         border: "1px solid var(--background-modifier-border)",
         borderRadius: 8,
-        padding: 8,
+
+        paddingTop: 20,
+        paddingBottom: 20,
+        paddingLeft: 50,
+        paddingRight: 50,
+        boxShadow: "var(--shadow-elevation-2)",
       }}
     >
       <div ref={qRef} />
@@ -79,8 +84,7 @@ export default function CardMarkdown({ app, view, card, clickCount, onReveal }: 
           justifyContent: "space-between",
           gap: 8,
         }}
-      >
-        <span>id: {card.id}</span>
+      > 
         <span>
           {clickCount} Klick{clickCount === 1 ? "" : "s"}
         </span>
