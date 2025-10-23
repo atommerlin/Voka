@@ -29,7 +29,7 @@ export default function CardMarkdown({ app, view, card }: Props) {
     (async () => {
       if (!aRef.current) return;
       aRef.current.replaceChildren();
-      const md = `\n---\n${card.a}`;
+      const md = `**A:**\n${card.a}`;
       if (!stop) await MarkdownRenderer.render(app, md, aRef.current, card.file, view);
     })();
     return () => { stop = true; };
