@@ -3,12 +3,23 @@ import { App, MarkdownRenderer } from "obsidian";
 import type { ItemView } from "obsidian";
 import { Card } from "../types";
 
-type Props = { app: App; view: ItemView; card: Card };
+type Props = {
+  app: App;
+  view: ItemView;
+  card: Card;
+  clickCount: number;
+  onReveal: (cardId: string) => Promise<number>;
+};
 
-export default function CardMarkdown({ app, view, card }: Props) {
+export default function CardMarkdown({ app, view, card, clickCount, onReveal }: Props) {
   const qRef = React.useRef<HTMLDivElement | null>(null);
   const aRef = React.useRef<HTMLDivElement | null>(null);
   const [showAnswer, setShowAnswer] = React.useState(false);
+
+  const handleShowAnswer = React.useCallback(() => {
+    setShowAnswer(true);
+    void onReveal(card.id);
+  }, [card.id, onReveal]);
 
   // Frage rendern
   React.useEffect(() => {
@@ -50,7 +61,7 @@ export default function CardMarkdown({ app, view, card }: Props) {
           {!showAnswer ? (
             <button
               className="mod-cta"
-              onClick={() => setShowAnswer(true)}
+              onClick={handleShowAnswer}
             >
               Show answer
             </button>
@@ -59,8 +70,20 @@ export default function CardMarkdown({ app, view, card }: Props) {
           )}
         </div>
       )}
-      <div style={{ marginTop: 8, opacity: 0.6, fontSize: "0.8em" }}>
-        id: {card.id}
+      <div
+        style={{
+          marginTop: 8,
+          opacity: 0.6,
+          fontSize: "0.8em",
+          display: "flex",
+          justifyContent: "space-between",
+          gap: 8,
+        }}
+      >
+        <span>id: {card.id}</span>
+        <span>
+          {clickCount} Klick{clickCount === 1 ? "" : "s"}
+        </span>
       </div>
     </div>
   );
