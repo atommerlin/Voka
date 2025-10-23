@@ -8,10 +8,26 @@ type Props = {
   view: ItemView;
   card: Card;
   clickCount: number;
-  onReveal: (cardId: string) => Promise<number>;
+  starred: boolean;
+  likeCount: number;
+  dislikeCount: number;
+  onReveal: (cardId: string) => Promise<void>;
+  onToggleStar: (cardId: string) => Promise<void>;
+  onReact: (cardId: string, reaction: "like" | "dislike") => Promise<void>;
 };
 
-export default function CardMarkdown({ app, view, card, clickCount, onReveal }: Props) {
+export default function CardMarkdown({
+  app,
+  view,
+  card,
+  clickCount,
+  starred,
+  likeCount,
+  dislikeCount,
+  onReveal,
+  onToggleStar,
+  onReact,
+}: Props) {
   const qRef = React.useRef<HTMLDivElement | null>(null);
   const aRef = React.useRef<HTMLDivElement | null>(null);
   const [showAnswer, setShowAnswer] = React.useState(false);
@@ -20,6 +36,18 @@ export default function CardMarkdown({ app, view, card, clickCount, onReveal }: 
     setShowAnswer(true);
     void onReveal(card.id);
   }, [card.id, onReveal]);
+
+  const handleToggleStar = React.useCallback(() => {
+    void onToggleStar(card.id);
+  }, [card.id, onToggleStar]);
+
+  const handleLike = React.useCallback(() => {
+    void onReact(card.id, "like");
+  }, [card.id, onReact]);
+
+  const handleDislike = React.useCallback(() => {
+    void onReact(card.id, "dislike");
+  }, [card.id, onReact]);
 
   // Frage rendern
   React.useEffect(() => {
@@ -71,7 +99,21 @@ export default function CardMarkdown({ app, view, card, clickCount, onReveal }: 
               Show answer
             </button>
           ) : (
+            <>
             <div ref={aRef} />
+                  <div style={{ marginTop: 6, display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <button type="button" onClick={handleToggleStar}>
+          {starred ? "Unstar" : "Star"}
+        </button>
+        <button type="button" onClick={handleLike}>
+          Like ({likeCount})
+        </button>
+        <button type="button" onClick={handleDislike}>
+          Dislike ({dislikeCount})
+        </button>
+      </div>
+            </>
+            
           )}
         </div>
       )}
@@ -84,10 +126,12 @@ export default function CardMarkdown({ app, view, card, clickCount, onReveal }: 
           justifyContent: "space-between",
           gap: 8,
         }}
-      > 
+      >
+        <span>{card.file}</span>
         <span>
           {clickCount} Klick{clickCount === 1 ? "" : "s"}
         </span>
+
       </div>
     </div>
   );

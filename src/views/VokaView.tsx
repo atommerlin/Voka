@@ -43,7 +43,7 @@ function VokaTab({
 }) {
   const [cards, setCards] = React.useState<Card[]>([]);
   const [loading, setLoading] = React.useState(true);
-  const [clickCounts, setClickCounts] = React.useState<Record<string, number>>({});
+  const [cardMeta, setCardMeta] = React.useState<Record<string, CardMeta>>({});
 
   React.useEffect(() => {
     let alive = true;
@@ -51,11 +51,17 @@ function VokaTab({
       const all = await loadAllCards(app);
       if (!alive) return;
       setCards(all);
-      const initialCounts: Record<string, number> = {};
+      const initial: Record<string, CardMeta> = {};
       for (const card of all) {
-        initialCounts[card.id] = clickStore.getCount(card.id);
+        const reactions = clickStore.getReactions(card.id);
+        initial[card.id] = {
+          clickCount: clickStore.getCount(card.id),
+          starred: clickStore.isStarred(card.id),
+          likes: reactions.likes,
+          dislikes: reactions.dislikes,
+        };
       }
-      setClickCounts(initialCounts);
+      setCardMeta(initial);
       setLoading(false);
     })();
     return () => { alive = false; };
@@ -63,11 +69,49 @@ function VokaTab({
 
   const handleReveal = React.useCallback(async (cardId: string) => {
     const updated = await clickStore.recordClick(cardId);
-    setClickCounts((prev) => ({
-      ...prev,
-      [cardId]: updated,
-    }));
+    setCardMeta((prev) => {
+      const current = prev[cardId] ?? DEFAULT_META;
+      return {
+        ...prev,
+        [cardId]: {
+          ...current,
+          clickCount: updated,
+        },
+      };
+    });
   }, [clickStore]);
+
+  const handleToggleStar = React.useCallback(async (cardId: string) => {
+    const starred = await clickStore.toggleStar(cardId);
+    setCardMeta((prev) => {
+      const current = prev[cardId] ?? DEFAULT_META;
+      return {
+        ...prev,
+        [cardId]: {
+          ...current,
+          starred,
+        },
+      };
+    });
+  }, [clickStore]);
+
+  const handleReact = React.useCallback(
+    async (cardId: string, reaction: "like" | "dislike") => {
+      const counts = await clickStore.addReaction(cardId, reaction);
+      setCardMeta((prev) => {
+        const current = prev[cardId] ?? DEFAULT_META;
+        return {
+          ...prev,
+          [cardId]: {
+            ...current,
+            likes: counts.likes,
+            dislikes: counts.dislikes,
+          },
+        };
+      });
+    },
+    [clickStore],
+  );
 
   if (loading) return <div style={{ padding: 12 }}>Lade Karten…</div>;
 
@@ -81,8 +125,13 @@ function VokaTab({
             app={app}
             view={view}
             card={c}
-            clickCount={clickCounts[c.id] ?? 0}
+            clickCount={cardMeta[c.id]?.clickCount ?? 0}
+            starred={cardMeta[c.id]?.starred ?? false}
+            likeCount={cardMeta[c.id]?.likes ?? 0}
+            dislikeCount={cardMeta[c.id]?.dislikes ?? 0}
             onReveal={handleReveal}
+            onToggleStar={handleToggleStar}
+            onReact={handleReact}
           />
         ))}
         {cards.length === 0 && <div>Keine Karten gefunden.</div>}
@@ -90,3 +139,17 @@ function VokaTab({
     </div>
   );
 }
+
+type CardMeta = {
+  clickCount: number;
+  starred: boolean;
+  likes: number;
+  dislikes: number;
+};
+
+const DEFAULT_META: CardMeta = {
+  clickCount: 0,
+  starred: false,
+  likes: 0,
+  dislikes: 0,
+};
