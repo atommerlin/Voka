@@ -1,0 +1,9 @@
+{
+  "id": "voka",
+  "name": "Voka",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "vokabelapp",
+  "author": "emsy",
+  "isDesktopOnly": false
+}
