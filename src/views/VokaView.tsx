@@ -36,6 +36,8 @@ export class VokaView extends ItemView {
         if (leaf?.view === this) this.triggerReload();
       }),
     );
+
+    this.registerDomEvent(this.contentEl, "click", (event) => this.handleLinkClick(event));
   }
 
   async onClose() {
@@ -61,6 +63,21 @@ export class VokaView extends ItemView {
     if (!this.root || !this.latestSettings) return;
     this.reloadVersion += 1;
     this.renderReact(this.latestSettings);
+  }
+
+  private handleLinkClick(event: MouseEvent) {
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+    const anchor = target.closest("a.internal-link") as HTMLAnchorElement | null;
+    if (!anchor) return;
+
+    const linkText = anchor.getAttribute("data-href") ?? anchor.getAttribute("href");
+    if (!linkText) return;
+
+    event.preventDefault();
+    const sourcePath = anchor.getAttribute("data-source-path") ?? "";
+    const newLeaf = event.ctrlKey || event.metaKey;
+    this.app.workspace.openLinkText(linkText, sourcePath, newLeaf);
   }
 }
 

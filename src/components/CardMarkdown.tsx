@@ -3,6 +3,10 @@ import { App, MarkdownRenderer } from "obsidian";
 import type { ItemView } from "obsidian";
 import { Card } from "../types";
 
+const AUDIO_DIR = "Data/Voka/audios";
+const QUESTION_SUFFIX = "-q.wav";
+const ANSWER_SUFFIX = "-a.wav";
+
 type Props = {
   app: App;
   view: ItemView;
@@ -31,6 +35,10 @@ export default function CardMarkdown({
   const qRef = React.useRef<HTMLDivElement | null>(null);
   const aRef = React.useRef<HTMLDivElement | null>(null);
   const [showAnswer, setShowAnswer] = React.useState(false);
+  const [audioSources, setAudioSources] = React.useState<{ question: string | null; answer: string | null }>({
+    question: null,
+    answer: null,
+  });
 
   const handleShowAnswer = React.useCallback(() => {
     setShowAnswer(true);
@@ -48,6 +56,18 @@ export default function CardMarkdown({
   const handleDislike = React.useCallback(() => {
     void onReact(card.id, "dislike");
   }, [card.id, onReact]);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const [question, answer] = await Promise.all([
+        resolveAudioResource(app, card.id, QUESTION_SUFFIX),
+        resolveAudioResource(app, card.id, ANSWER_SUFFIX),
+      ]);
+      if (!cancelled) setAudioSources({ question, answer });
+    })();
+    return () => { cancelled = true; };
+  }, [app, card.id]);
 
   // Frage rendern
   React.useEffect(() => {
@@ -79,8 +99,7 @@ export default function CardMarkdown({
       className="voka-card"
       style={{
         border: "1px solid var(--background-modifier-border)",
-        borderRadius: 8,
-
+        borderRadius: 8, 
         paddingTop: 20,
         paddingBottom: 20,
         paddingLeft: 50,
@@ -89,6 +108,16 @@ export default function CardMarkdown({
       }}
     >
       <div ref={qRef} />
+      {audioSources.question && (
+        <audio
+          controls
+          preload="none"
+          src={audioSources.question}
+          style={{ display: "block", marginTop: 8 }}
+        >
+          <track kind="captions" />
+        </audio>
+      )}
       {card.a && (
         <div style={{ marginTop: 8 }}>
           {!showAnswer ? (
@@ -101,6 +130,16 @@ export default function CardMarkdown({
           ) : (
             <>
             <div ref={aRef} />
+            {audioSources.answer && (
+              <audio
+                controls
+                preload="none"
+                src={audioSources.answer}
+                style={{ display: "block", marginTop: 8 }}
+              >
+                <track kind="captions" />
+              </audio>
+            )}
                   <div style={{ marginTop: 6, display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button type="button" onClick={handleToggleStar}>
           {starred ? "Unstar" : "Star"}
@@ -135,4 +174,11 @@ export default function CardMarkdown({
       </div>
     </div>
   );
+}
+
+async function resolveAudioResource(app: App, cardId: string, suffix: string): Promise<string | null> {
+  const relPath = `${AUDIO_DIR}/${cardId}${suffix}`;
+  const exists = await app.vault.adapter.exists(relPath);
+  if (!exists) return null;
+  return app.vault.adapter.getResourcePath(relPath);
 }
