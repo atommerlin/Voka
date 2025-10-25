@@ -1,6 +1,11 @@
 import React from "react";
 import { App, MarkdownRenderer } from "obsidian";
 import type { ItemView } from "obsidian";
+import { ArrowDown, ArrowUp, Star } from "lucide-react";
+import { Card as UiCard, CardContent, CardFooter, CardHeader } from "./ui/card";
+import { Button } from "./ui/button";
+import { Separator } from "./ui/separator";
+import { cn } from "../lib/utils";
 import { Card } from "../types";
 
 const AUDIO_DIR = "Data/Voka/audios";
@@ -95,84 +100,66 @@ export default function CardMarkdown({
   }, [app, view, card.a, card.file, showAnswer]);
 
   return (
-    <div
-      className="voka-card"
-      style={{
-        border: "1px solid var(--background-modifier-border)",
-        borderRadius: 8, 
-        paddingTop: 20,
-        paddingBottom: 20,
-        paddingLeft: 50,
-        paddingRight: 50,
-        boxShadow: "var(--shadow-elevation-2)",
-      }}
-    >
-      <div ref={qRef} />
-      {audioSources.question && (
-        <audio
-          controls
-          preload="none"
-          src={audioSources.question}
-          style={{ display: "block", marginTop: 8 }}
-        >
-          <track kind="captions" />
-        </audio>
-      )}
+    <UiCard className="voka-card space-y-4">
+      <CardHeader className="space-y-4 pb-0">
+        <div className="flex items-start justify-between gap-3">
+          <div ref={qRef} className="prose prose-sm dark:prose-invert" />
+          <Button
+            type="button"
+            variant={starred ? "secondary" : "ghost"}
+            size="icon"
+            aria-pressed={starred}
+            aria-label={starred ? "Favorit entfernen" : "Als Favorit markieren"}
+            onClick={handleToggleStar}
+            className="shrink-0"
+          >
+            <Star className={cn("h-4 w-4", starred ? "fill-current" : "fill-transparent")} />
+          </Button>
+        </div>
+        {audioSources.question && (
+          <audio controls preload="none" src={audioSources.question}>
+            <track kind="captions" />
+          </audio>
+        )}
+      </CardHeader>
+
       {card.a && (
-        <div style={{ marginTop: 8 }}>
+        <CardContent className="space-y-4 pt-4">
           {!showAnswer ? (
-            <button
-              className="mod-cta"
-              onClick={handleShowAnswer}
-            >
-              Show answer
-            </button>
+            <Button onClick={handleShowAnswer} className="w-full sm:w-auto">
+              Antwort anzeigen
+            </Button>
           ) : (
             <>
-            <div ref={aRef} />
-            {audioSources.answer && (
-              <audio
-                controls
-                preload="none"
-                src={audioSources.answer}
-                style={{ display: "block", marginTop: 8 }}
-              >
-                <track kind="captions" />
-              </audio>
-            )}
-                  <div style={{ marginTop: 6, display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <button type="button" onClick={handleToggleStar}>
-          {starred ? "Unstar" : "Star"}
-        </button>
-        <button type="button" onClick={handleLike}>
-          Like ({likeCount})
-        </button>
-        <button type="button" onClick={handleDislike}>
-          Dislike ({dislikeCount})
-        </button>
-      </div>
+              <div ref={aRef} className="prose prose-sm dark:prose-invert" />
+              {audioSources.answer && (
+                <audio controls preload="none" src={audioSources.answer}>
+                  <track kind="captions" />
+                </audio>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" variant="outline" onClick={handleLike} className="gap-2">
+                  <ArrowUp className="h-4 w-4" />
+                  <span>Like ({likeCount})</span>
+                </Button>
+                <Button type="button" variant="outline" onClick={handleDislike} className="gap-2">
+                  <ArrowDown className="h-4 w-4" />
+                  <span>Dislike ({dislikeCount})</span>
+                </Button>
+              </div>
             </>
-            
           )}
-        </div>
+        </CardContent>
       )}
-      <div
-        style={{
-          marginTop: 8,
-          opacity: 0.6,
-          fontSize: "0.8em",
-          display: "flex",
-          justifyContent: "space-between",
-          gap: 8,
-        }}
-      >
-        <span>{card.file}</span>
+
+      <Separator className="mx-6" />
+      <CardFooter className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <span className="truncate" title={card.file}>{card.file}</span>
         <span>
           {clickCount} Klick{clickCount === 1 ? "" : "s"}
         </span>
-
-      </div>
-    </div>
+      </CardFooter>
+    </UiCard>
   );
 }
 

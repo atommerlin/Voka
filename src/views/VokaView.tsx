@@ -28,6 +28,7 @@ export class VokaView extends ItemView {
 
   async onOpen() {
     const container = this.contentEl.createDiv();
+    container.addClass("voka-root");
     this.root = createRoot(container);
     this.unsubscribeSettings = this.settingsBridge.subscribe((settings) => this.renderReact(settings));
 
@@ -186,18 +187,23 @@ function VokaTab({
     return cards.filter((card) => isInFolder(card.file, activeFolder));
   }, [cards, activeFolder]);
 
-  if (loading) return <div style={{ padding: 12 }}>Lade Karten…</div>;
+  if (loading) return <div className="p-6 text-sm text-muted-foreground">Lade Karten…</div>;
 
   return (
-    <div style={{ padding: 100 }}>
-      <div style={{ marginBottom: 8 }}>{visibleCards.length} Karten</div>
+    <div className="space-y-4 p-6 lg:p-10">
+      <div className="text-sm text-muted-foreground">
+        {visibleCards.length} Karten
+      </div>
       {folders.length > 0 && (
-        <div style={{ marginBottom: 12, display: "flex", gap: 8, alignItems: "center" }}>
-          <label htmlFor="folder-filter">Ordner:</label>
+        <div className="voka-toolbar">
+          <label htmlFor="folder-filter" className="text-xs uppercase tracking-wide">
+            Ordner
+          </label>
           <select
             id="folder-filter"
             value={activeFolder}
             onChange={(event) => setActiveFolder(event.currentTarget.value)}
+            className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
           >
             <option value={ALL_FOLDERS}>Alle</option>
             {folders.map((folder) => (
@@ -208,7 +214,7 @@ function VokaTab({
           </select>
         </div>
       )}
-      <div style={{ display: "grid", gap: 20 }}>
+      <div className="voka-grid">
         {visibleCards.map(c => (
           <CardMarkdown
             key={`${c.id}-${c.file}`}
@@ -224,7 +230,7 @@ function VokaTab({
             onReact={handleReact}
           />
         ))}
-        {visibleCards.length === 0 && <div>Keine Karten gefunden.</div>}
+        {visibleCards.length === 0 && <div className="text-sm text-muted-foreground">Keine Karten gefunden.</div>}
       </div>
     </div>
   );
