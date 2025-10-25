@@ -2,7 +2,7 @@ import { App } from "obsidian";
 import { Card } from "../types";
 
 export function extractCards(text: string, filePath: string): Card[] {
-  const re = /Q:\s*(.*?)(?:A:\s*(.*?))?id\s*:\s*([0-9a-fA-F-]+)\s*---/gs;
+const re = /Q:\s*(.*?)(?:A:\s*(.*?))?`id\s*:\s*([0-9a-fA-F-]+)`\s*---/gs;
   const out: Card[] = [];
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {

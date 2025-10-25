@@ -1,17 +1,24 @@
 import { Plugin, WorkspaceLeaf } from "obsidian";
 import { VokaView } from "./views/VokaView";
 import { VIEW_TYPE_VOKA } from "./views/viewType";
-import { CardClickStore } from "./data/clickStore";
+import { CardClickStore, ClickStoreData } from "./data/clickStore";
+import { DEFAULT_SETTINGS, VokaPluginSettings, VokaSettingTab } from "./settings";
 
 export default class ReactVokaPlugin extends Plugin {
   private clickStore!: CardClickStore;
+  private data: StoredData = { cardClicks: {}, settings: { ...DEFAULT_SETTINGS } };
+  public settings: VokaPluginSettings = { ...DEFAULT_SETTINGS };
+  private readonly settingsListeners = new Set<(settings: VokaPluginSettings) => void>();
 
   async onload() {
-    await this.prepareClickStore();
+    await this.prepareData();
 
     this.registerView(
       VIEW_TYPE_VOKA,
-      (leaf: WorkspaceLeaf) => new VokaView(leaf, this.clickStore),
+      (leaf: WorkspaceLeaf) => new VokaView(leaf, this.clickStore, {
+        getSettings: () => this.settings,
+        subscribe: (callback) => this.subscribeSettings(callback),
+      }),
     );
 
     this.addCommand({
@@ -21,6 +28,7 @@ export default class ReactVokaPlugin extends Plugin {
     });
 
     this.addRibbonIcon("plus", "Voka-Tab öffnen", () => this.activateView());
+    this.addSettingTab(new VokaSettingTab(this.app, this));
   }
 
   onunload() {
@@ -43,8 +51,69 @@ export default class ReactVokaPlugin extends Plugin {
     workspace.revealLeaf(leaf);
   }
 
-  private async prepareClickStore() {
-    const data = await this.loadData();
-    this.clickStore = new CardClickStore(data, (payload) => this.saveData(payload));
+  private async prepareData() {
+    const raw = await this.loadData();
+    this.data = normalizeStoredData(raw);
+    this.settings = this.data.settings;
+    this.clickStore = new CardClickStore(
+      { cardClicks: this.data.cardClicks },
+      async (payload) => {
+        this.data.cardClicks = payload.cardClicks;
+        await this.saveData(this.data);
+      },
+    );
   }
+
+  private subscribeSettings(callback: (settings: VokaPluginSettings) => void): () => void {
+    this.settingsListeners.add(callback);
+    callback(this.settings);
+    return () => {
+      this.settingsListeners.delete(callback);
+    };
+  }
+
+  private notifySettingsChanged() {
+    for (const listener of this.settingsListeners) listener(this.settings);
+  }
+
+  async updateIncludeFolders(includeFolders: string[]) {
+    this.settings = { ...this.settings, includeFolders };
+    this.data.settings = this.settings;
+    await this.saveData(this.data);
+    this.notifySettingsChanged();
+  }
+}
+
+type StoredData = {
+  cardClicks: ClickStoreData["cardClicks"];
+  settings: VokaPluginSettings;
+};
+
+function normalizeStoredData(input: unknown): StoredData {
+  if (!input || typeof input !== "object") return cloneDefaults();
+  const maybe = input as Partial<Record<keyof StoredData, unknown>>;
+  const cardClicks = extractCardClicks(maybe.cardClicks);
+  const settings = extractSettings(maybe.settings);
+  return { cardClicks, settings };
+}
+
+function extractCardClicks(value: unknown): ClickStoreData["cardClicks"] {
+  if (value && typeof value === "object") return value as ClickStoreData["cardClicks"];
+  return {};
+}
+
+function extractSettings(value: unknown): VokaPluginSettings {
+  if (!value || typeof value !== "object") return { ...DEFAULT_SETTINGS };
+  const maybe = value as Partial<VokaPluginSettings>;
+  const includeFolders = Array.isArray(maybe.includeFolders)
+    ? maybe.includeFolders.filter((item): item is string => typeof item === "string")
+    : [];
+  return { includeFolders };
+}
+
+function cloneDefaults(): StoredData {
+  return {
+    cardClicks: {},
+    settings: { ...DEFAULT_SETTINGS },
+  };
 }

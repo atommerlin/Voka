@@ -7,14 +7,20 @@ import { loadAllCards } from "../data/cards";
 import { CardClickStore } from "../data/clickStore";
 import CardMarkdown from "../components/CardMarkdown";
 import { Card } from "../types";
+import { SettingsBridge, VokaPluginSettings } from "../settings";
 
 export class VokaView extends ItemView {
   private root: Root | null = null;
   private readonly clickStore: CardClickStore;
+  private readonly settingsBridge: SettingsBridge;
+  private unsubscribeSettings: (() => void) | null = null;
+  private reloadVersion = 0;
+  private latestSettings: VokaPluginSettings | null = null;
 
-  constructor(leaf: WorkspaceLeaf, clickStore: CardClickStore) {
+  constructor(leaf: WorkspaceLeaf, clickStore: CardClickStore, settingsBridge: SettingsBridge) {
     super(leaf);
     this.clickStore = clickStore;
+    this.settingsBridge = settingsBridge;
   }
 
   getViewType() { return VIEW_TYPE_VOKA; }
@@ -23,12 +29,38 @@ export class VokaView extends ItemView {
   async onOpen() {
     const container = this.contentEl.createDiv();
     this.root = createRoot(container);
-    this.root.render(<VokaTab app={this.app} view={this} clickStore={this.clickStore} />);
+    this.unsubscribeSettings = this.settingsBridge.subscribe((settings) => this.renderReact(settings));
+
+    this.registerEvent(
+      this.app.workspace.on("active-leaf-change", (leaf) => {
+        if (leaf?.view === this) this.triggerReload();
+      }),
+    );
   }
 
   async onClose() {
+    this.unsubscribeSettings?.();
     this.root?.unmount();
     this.root = null;
+  }
+
+  private renderReact(settings: VokaPluginSettings) {
+    this.latestSettings = settings;
+    this.root?.render(
+      <VokaTab
+        app={this.app}
+        view={this}
+        clickStore={this.clickStore}
+        settings={settings}
+        reloadKey={this.reloadVersion}
+      />,
+    );
+  }
+
+  private triggerReload() {
+    if (!this.root || !this.latestSettings) return;
+    this.reloadVersion += 1;
+    this.renderReact(this.latestSettings);
   }
 }
 
@@ -36,23 +68,42 @@ function VokaTab({
   app,
   view,
   clickStore,
+  settings,
+  reloadKey,
 }: {
   app: App;
   view: ItemView;
   clickStore: CardClickStore;
+  settings: VokaPluginSettings;
+  reloadKey: number;
 }) {
   const [cards, setCards] = React.useState<Card[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [cardMeta, setCardMeta] = React.useState<Record<string, CardMeta>>({});
+  const [activeFolder, setActiveFolder] = React.useState<string>(ALL_FOLDERS);
+
+  const includeFolders = React.useMemo(() => normalizeFolderList(settings.includeFolders), [settings]);
+  const folders = React.useMemo(
+    () => buildFolderOptions(includeFolders, cards),
+    [includeFolders, cards],
+  );
 
   React.useEffect(() => {
+    if (activeFolder !== ALL_FOLDERS && !folders.includes(activeFolder)) {
+      setActiveFolder(ALL_FOLDERS);
+    }
+  }, [folders, activeFolder]);
+
+  React.useEffect(() => {
+    setLoading(true);
     let alive = true;
     (async () => {
       const all = await loadAllCards(app);
       if (!alive) return;
-      setCards(all);
+      const allowed = filterCardsByFolders(all, includeFolders);
+      setCards(allowed);
       const initial: Record<string, CardMeta> = {};
-      for (const card of all) {
+      for (const card of allowed) {
         const reactions = clickStore.getReactions(card.id);
         initial[card.id] = {
           clickCount: clickStore.getCount(card.id),
@@ -65,7 +116,7 @@ function VokaTab({
       setLoading(false);
     })();
     return () => { alive = false; };
-  }, [app, clickStore]);
+  }, [app, clickStore, includeFolders, reloadKey]);
 
   const handleReveal = React.useCallback(async (cardId: string) => {
     const updated = await clickStore.recordClick(cardId);
@@ -113,13 +164,35 @@ function VokaTab({
     [clickStore],
   );
 
+  const visibleCards = React.useMemo(() => {
+    if (activeFolder === ALL_FOLDERS) return cards;
+    return cards.filter((card) => isInFolder(card.file, activeFolder));
+  }, [cards, activeFolder]);
+
   if (loading) return <div style={{ padding: 12 }}>Lade Karten…</div>;
 
   return (
     <div style={{ padding: 100 }}>
-      <div style={{ marginBottom: 8 }}>{cards.length} Karten</div>
+      <div style={{ marginBottom: 8 }}>{visibleCards.length} Karten</div>
+      {folders.length > 0 && (
+        <div style={{ marginBottom: 12, display: "flex", gap: 8, alignItems: "center" }}>
+          <label htmlFor="folder-filter">Ordner:</label>
+          <select
+            id="folder-filter"
+            value={activeFolder}
+            onChange={(event) => setActiveFolder(event.currentTarget.value)}
+          >
+            <option value={ALL_FOLDERS}>Alle</option>
+            {folders.map((folder) => (
+              <option key={folder} value={folder}>
+                {folder}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       <div style={{ display: "grid", gap: 20 }}>
-        {cards.map(c => (
+        {visibleCards.map(c => (
           <CardMarkdown
             key={`${c.id}-${c.file}`}
             app={app}
@@ -134,7 +207,7 @@ function VokaTab({
             onReact={handleReact}
           />
         ))}
-        {cards.length === 0 && <div>Keine Karten gefunden.</div>}
+        {visibleCards.length === 0 && <div>Keine Karten gefunden.</div>}
       </div>
     </div>
   );
@@ -153,3 +226,60 @@ const DEFAULT_META: CardMeta = {
   likes: 0,
   dislikes: 0,
 };
+
+const ALL_FOLDERS = "__ALL__";
+
+function normalizeFolderList(folders: string[]): string[] {
+  const out = new Set<string>();
+  for (const folder of folders) {
+    const normalized = normalizeFolder(folder);
+    if (normalized) out.add(normalized);
+  }
+  return Array.from(out);
+}
+
+function normalizeFolder(folder: string): string {
+  return folder.replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+}
+
+function buildFolderOptions(includeFolders: string[], cards: Card[]): string[] {
+  if (includeFolders.length === 0) return [];
+  const baseSet = new Set(includeFolders);
+  const collected = collectFoldersFromCards(cards);
+  const extras = collected
+    .filter((folder) => !baseSet.has(folder))
+    .filter((folder) => includeFolders.some((base) => isInFolder(folder, base)))
+    .sort();
+  return [...includeFolders, ...Array.from(new Set(extras))];
+}
+
+function collectFoldersFromCards(cards: Card[]): string[] {
+  const out = new Set<string>();
+  for (const card of cards) {
+    const folder = extractFolderFromPath(card.file);
+    if (!folder) continue;
+    const segments = folder.split("/");
+    for (let i = 1; i <= segments.length; i += 1) {
+      out.add(segments.slice(0, i).join("/"));
+    }
+  }
+  return Array.from(out);
+}
+
+function extractFolderFromPath(filePath: string): string | null {
+  const normalized = normalizeFolder(filePath);
+  const idx = normalized.lastIndexOf("/");
+  if (idx === -1) return null;
+  return normalized.slice(0, idx);
+}
+
+function filterCardsByFolders(cards: Card[], folders: string[]): Card[] {
+  if (folders.length === 0) return cards;
+  return cards.filter((card) => folders.some((folder) => isInFolder(card.file, folder)));
+}
+
+function isInFolder(filePath: string, folder: string): boolean {
+  if (!folder) return true;
+  if (filePath === folder) return true;
+  return filePath.startsWith(`${folder}/`);
+}
