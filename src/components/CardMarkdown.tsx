@@ -37,6 +37,7 @@ export default function CardMarkdown({
   onToggleStar,
   onReact,
 }: Props) {
+  const cardRef = React.useRef<HTMLDivElement | null>(null);
   const qRef = React.useRef<HTMLDivElement | null>(null);
   const aRef = React.useRef<HTMLDivElement | null>(null);
   const [showAnswer, setShowAnswer] = React.useState(false);
@@ -118,8 +119,20 @@ export default function CardMarkdown({
     }
   }, [handleOpenFile]);
 
+  React.useEffect(() => {
+    if (!cardRef.current || typeof ResizeObserver === "undefined") return;
+    const updateHeight = () => {
+      if (!cardRef.current) return;
+      cardRef.current.style.setProperty("--card-height", `${cardRef.current.clientHeight}px`);
+    };
+    updateHeight();
+    const observer = new ResizeObserver(() => updateHeight());
+    observer.observe(cardRef.current);
+    return () => observer.disconnect();
+  }, [showAnswer, card.q, card.a, audioSources.question, audioSources.answer]);
+
   return (
-    <UiCard className="voka-card space-y-4" onDoubleClick={handleToggleAnswer}>
+    <UiCard ref={cardRef} className="voka-card space-y-4" onDoubleClick={handleToggleAnswer}>
       <CardHeader className="space-y-4 pb-0">
         <div className="flex items-start justify-between gap-3">
           <div

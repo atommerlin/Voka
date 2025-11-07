@@ -167,7 +167,8 @@ export function ActivityChart({ data }: Props) {
 }
 
 function formatDayLabel(value: string): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
+  const [year, month, day] = value.split("-").map(Number);
+  if (!year || !month || !day) return value;
+  const date = new Date(year, month - 1, day);
   return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }

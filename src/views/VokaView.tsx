@@ -90,6 +90,7 @@ function VokaTab({
   const [sortField, setSortField] = React.useState<SortField>("age");
   const [sortDirection, setSortDirection] = React.useState<SortDirection>("desc");
   const [showStarredOnly, setShowStarredOnly] = React.useState(false);
+  const [showCardsWithoutAnswers, setShowCardsWithoutAnswers] = React.useState(false);
 
   const includeFolders = React.useMemo(() => normalizeFolderList(settings.includeFolders), [settings]);
   const allowedCards = React.useMemo(
@@ -209,6 +210,8 @@ function VokaTab({
     const filtered = allowedCards.filter((card) => {
       if (activeFolder !== ALL_FOLDERS && !isInFolder(card.file, activeFolder)) return false;
       if (showStarredOnly && !(cardMeta[card.id]?.starred ?? false)) return false;
+      const hasAnswer = Boolean(card.a && card.a.trim().length > 0);
+      if (!showCardsWithoutAnswers && !hasAnswer) return false;
       return true;
     });
     const directionFactor = sortDirection === "asc" ? 1 : -1;
@@ -239,7 +242,7 @@ function VokaTab({
       if (valueA === valueB) return a.id.localeCompare(b.id);
       return (valueA - valueB) * directionFactor;
     });
-  }, [allowedCards, activeFolder, showStarredOnly, cardMeta, sortField, sortDirection]);
+  }, [allowedCards, activeFolder, showStarredOnly, showCardsWithoutAnswers, cardMeta, sortField, sortDirection]);
 
   if (loading) return <div className="p-6 text-sm text-muted-foreground">Lade Karten…</div>;
 
@@ -301,16 +304,28 @@ function VokaTab({
               <option value="asc">Aufsteigend</option>
             </select>
           </div>
-          <label htmlFor="star-filter" className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-            <input
-              type="checkbox"
-              id="star-filter"
-              checked={showStarredOnly}
-              onChange={(event) => setShowStarredOnly(event.currentTarget.checked)}
-              className="h-4 w-4 rounded border border-input text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            />
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Nur Favoriten</span>
-          </label>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="star-filter" className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+              <input
+                type="checkbox"
+                id="star-filter"
+                checked={showStarredOnly}
+                onChange={(event) => setShowStarredOnly(event.currentTarget.checked)}
+                className="h-4 w-4 rounded border border-input text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Nur Favoriten</span>
+            </label>
+            <label htmlFor="without-answer-filter" className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+              <input
+                type="checkbox"
+                id="without-answer-filter"
+                checked={showCardsWithoutAnswers}
+                onChange={(event) => setShowCardsWithoutAnswers(event.currentTarget.checked)}
+                className="h-4 w-4 rounded border border-input text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Ohne Antworten</span>
+            </label>
+          </div>
           <div className="flex min-w-[150px] flex-col gap-1">
             <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Aktualisieren</span>
             <button
@@ -423,7 +438,14 @@ function isInFolder(filePath: string, folder: string): boolean {
 }
 
 function getTimestampFromId(cardId: string): number {
-  const parsed = Number.parseInt(cardId, 10);
-  if (Number.isFinite(parsed)) return parsed;
+  if (!cardId) return 0;
+  const numeric = Number.parseInt(cardId, 10);
+  if (Number.isFinite(numeric) && `${numeric}` === cardId) return numeric;
+  const match = cardId.match(/(\d{4})-(\d{2})-(\d{2})-(\d{2})-(\d{2})-(\d{2})-(\d{3})/);
+  if (match) {
+    const [, year, month, day, hour, minute, second, millis] = match.map(Number);
+    const parsed = Date.UTC(year, month - 1, day, hour, minute, second, millis);
+    if (Number.isFinite(parsed)) return parsed;
+  }
   return 0;
 }
