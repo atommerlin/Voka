@@ -1206,8 +1206,8 @@
   margin-bottom: 0.75rem;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
+  align-items: flex-start;
+  gap: 1rem;
   font-size: 0.875rem;
   line-height: 1.25rem;
   color: hsl(var(--muted-foreground));
@@ -1304,6 +1304,14 @@
   width: 1px;
 }
 
+.min-w-\[160px\] {
+  min-width: 160px;
+}
+
+.min-w-\[180px\] {
+  min-width: 180px;
+}
+
 .flex-1 {
   flex: 1 1 0%;
 }
@@ -1338,6 +1346,10 @@
 
 .justify-between {
   justify-content: space-between;
+}
+
+.gap-1 {
+  gap: 0.25rem;
 }
 
 .gap-1\.5 {
@@ -1382,6 +1394,10 @@
   white-space: nowrap;
 }
 
+.rounded {
+  border-radius: 0.25rem;
+}
+
 .rounded-full {
   border-radius: 9999px;
 }
@@ -1392,10 +1408,6 @@
 
 .rounded-xl {
   border-radius: 0.75rem;
-}
-
-.rounded {
-  border-radius: 0.25rem;
 }
 
 .border {
@@ -1548,16 +1560,16 @@
   color: hsl(var(--muted-foreground));
 }
 
+.text-primary {
+  color: hsl(var(--primary));
+}
+
 .text-primary-foreground {
   color: hsl(var(--primary-foreground));
 }
 
 .text-secondary-foreground {
   color: hsl(var(--secondary-foreground));
-}
-
-.text-primary {
-  color: hsl(var(--primary));
 }
 
 .shadow {

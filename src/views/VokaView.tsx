@@ -201,12 +201,24 @@ function VokaTab({
       const metaB = cardMeta[b.id] ?? DEFAULT_META;
       let valueA = 0;
       let valueB = 0;
-      if (sortField === "clicks") {
-        valueA = metaA.clickCount;
-        valueB = metaB.clickCount;
-      } else {
-        valueA = getTimestampFromId(a.id);
-        valueB = getTimestampFromId(b.id);
+      switch (sortField) {
+        case "clicks":
+          valueA = metaA.clickCount;
+          valueB = metaB.clickCount;
+          break;
+        case "likes":
+          valueA = metaA.likes;
+          valueB = metaB.likes;
+          break;
+        case "dislikes":
+          valueA = metaA.dislikes;
+          valueB = metaB.dislikes;
+          break;
+        case "age":
+        default:
+          valueA = getTimestampFromId(a.id);
+          valueB = getTimestampFromId(b.id);
+          break;
       }
       if (valueA === valueB) return a.id.localeCompare(b.id);
       return (valueA - valueB) * directionFactor;
@@ -223,15 +235,15 @@ function VokaTab({
         </div>
         <div className="voka-toolbar">
           {folders.length > 0 && (
-            <div className="flex items-center gap-2">
-              <label htmlFor="folder-filter" className="text-xs uppercase tracking-wide">
+            <div className="flex min-w-[180px] flex-col gap-1">
+              <label htmlFor="folder-filter" className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                 Ordner
               </label>
               <select
                 id="folder-filter"
                 value={activeFolder}
                 onChange={(event) => setActiveFolder(event.currentTarget.value)}
-                className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                className="h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 <option value={ALL_FOLDERS}>Alle</option>
                 {folders.map((folder) => (
@@ -242,35 +254,37 @@ function VokaTab({
               </select>
             </div>
           )}
-          <div className="flex items-center gap-2">
-            <label htmlFor="sort-field" className="text-xs uppercase tracking-wide">
+          <div className="flex min-w-[160px] flex-col gap-1">
+            <label htmlFor="sort-field" className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
               Sortieren nach
             </label>
             <select
               id="sort-field"
               value={sortField}
               onChange={(event) => setSortField(event.currentTarget.value as SortField)}
-              className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="clicks">Klicks</option>
+              <option value="likes">Upvotes</option>
+              <option value="dislikes">Downvotes</option>
               <option value="age">Alter</option>
             </select>
           </div>
-          <div className="flex items-center gap-2">
-            <label htmlFor="sort-direction" className="text-xs uppercase tracking-wide">
+          <div className="flex min-w-[160px] flex-col gap-1">
+            <label htmlFor="sort-direction" className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
               Reihenfolge
             </label>
             <select
               id="sort-direction"
               value={sortDirection}
               onChange={(event) => setSortDirection(event.currentTarget.value as SortDirection)}
-              className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
             >
               <option value="desc">Absteigend</option>
               <option value="asc">Aufsteigend</option>
             </select>
           </div>
-          <label htmlFor="star-filter" className="flex items-center gap-2 text-xs uppercase tracking-wide">
+          <label htmlFor="star-filter" className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
             <input
               type="checkbox"
               id="star-filter"
@@ -278,7 +292,7 @@ function VokaTab({
               onChange={(event) => setShowStarredOnly(event.currentTarget.checked)}
               className="h-4 w-4 rounded border border-input text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
-            Nur Favoriten
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Nur Favoriten</span>
           </label>
         </div>
         <div className="voka-grid">
@@ -311,7 +325,7 @@ type CardMeta = {
   dislikes: number;
 };
 
-type SortField = "clicks" | "age";
+type SortField = "clicks" | "likes" | "dislikes" | "age";
 type SortDirection = "asc" | "desc";
 
 const DEFAULT_META: CardMeta = {
