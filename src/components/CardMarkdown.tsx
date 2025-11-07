@@ -140,7 +140,13 @@ export default function CardMarkdown({
           </Button>
         </div>
         {audioSources.question && (
-          <audio controls preload="none" src={audioSources.question}>
+          <audio
+            controls
+            preload="none"
+            src={audioSources.question}
+            controlsList="nodownload noplaybackrate noremoteplayback"
+            disablePictureInPicture
+          >
             <track kind="captions" />
           </audio>
         )}
@@ -155,7 +161,13 @@ export default function CardMarkdown({
             <>
               <div ref={aRef} className="prose prose-sm dark:prose-invert" />
               {audioSources.answer && (
-                <audio controls preload="none" src={audioSources.answer}>
+                <audio
+                  controls
+                  preload="none"
+                  src={audioSources.answer}
+                  controlsList="nodownload noplaybackrate noremoteplayback"
+                  disablePictureInPicture
+                >
                   <track kind="captions" />
                 </audio>
               )}

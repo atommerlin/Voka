@@ -1220,8 +1220,27 @@
 }
 
 .voka-card audio {
+  margin-left: auto;
+  margin-right: auto;
   margin-top: 0.5rem;
-  width: 100%;
+  width: 50%;
+  min-width: 180px;
+  max-width: 20rem;
+}
+
+.voka-card audio::-webkit-media-controls-current-time-display,
+  .voka-card audio::-webkit-media-controls-time-remaining-display,
+  .voka-card audio::-webkit-media-controls-volume-slider,
+  .voka-card audio::-webkit-media-controls-mute-button,
+  .voka-card audio::-webkit-media-controls-playback-rate-button,
+  .voka-card audio::-webkit-media-controls-download-button,
+  .voka-card audio::-webkit-media-controls-overflow-button,
+  .voka-card audio::-webkit-media-controls-extra-controls {
+  display: none !important;
+}
+
+.voka-card audio::-webkit-media-controls-panel {
+  justify-content: center;
 }
 
 .voka-layout {
