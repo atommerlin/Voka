@@ -30,25 +30,25 @@
   .theme-dark .voka-root,
   body.theme-dark .voka-root,
   .voka-root.theme-dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --card: 222.2 84% 4.9%;
+    --background: 222 26% 12%;
+    --foreground: 210 40% 96%;
+    --muted: 220 16% 20%;
+    --muted-foreground: 215 15% 72%;
+    --card: 222 28% 18%;
     --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
+    --popover: 222 28% 18%;
     --popover-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --primary: 210 40% 98%;
+    --border: 220 16% 28%;
+    --input: 220 16% 28%;
+    --primary: 216 92% 60%;
     --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 359 75% 59%;
-    --destructive-foreground: 0 0% 100%;
-    --ring: 263.4 70% 50.4%;
+    --secondary: 220 16% 25%;
+    --secondary-foreground: 210 40% 96%;
+    --accent: 220 18% 28%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --ring: 216 92% 60%;
   }
 
   .voka-root * {
@@ -62,7 +62,7 @@
 
 @layer components {
   .voka-grid {
-    @apply grid gap-5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4;
+    @apply flex flex-col gap-5;
   }
 
   .voka-toolbar {
@@ -70,6 +70,14 @@
   }
 
   .voka-card audio {
-    @apply mt-2 w-6;
+    @apply mt-2 w-full;
+  }
+
+  .voka-layout {
+    @apply min-h-full bg-muted/30 px-4 py-6 sm:px-6;
+  }
+
+  .voka-stack {
+    @apply mx-auto flex w-full max-w-3xl flex-col gap-4;
   }
 }

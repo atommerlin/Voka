@@ -4,7 +4,7 @@ import type { ItemView } from "obsidian";
 import { ArrowDown, ArrowUp, Star } from "lucide-react";
 import { Card as UiCard, CardContent, CardFooter, CardHeader } from "./ui/card";
 import { Button } from "./ui/button";
-import { Separator } from "./ui/separator";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "./ui/breadcrumb";
 import { cn } from "../lib/utils";
 import { Card } from "../types";
 
@@ -45,10 +45,16 @@ export default function CardMarkdown({
     answer: null,
   });
 
-  const handleShowAnswer = React.useCallback(() => {
-    setShowAnswer(true);
-    void onReveal(card.id);
-  }, [card.id, onReveal]);
+  const hasAnswer = Boolean(card.a);
+
+  const handleToggleAnswer = React.useCallback(() => {
+    if (!hasAnswer) return;
+    setShowAnswer((prev) => {
+      const next = !prev;
+      if (!prev) void onReveal(card.id);
+      return next;
+    });
+  }, [card.id, hasAnswer, onReveal]);
 
   const handleToggleStar = React.useCallback(() => {
     void onToggleStar(card.id);
@@ -99,11 +105,18 @@ export default function CardMarkdown({
     return () => { stop = true; };
   }, [app, view, card.a, card.file, showAnswer]);
 
+  const reactionsDisabled = !hasAnswer || !showAnswer;
+  const breadcrumbSegments = React.useMemo(() => card.file.split("/").filter(Boolean), [card.file]);
+
   return (
-    <UiCard className="voka-card space-y-4">
+    <UiCard className="voka-card space-y-4" onDoubleClick={handleToggleAnswer}>
       <CardHeader className="space-y-4 pb-0">
         <div className="flex items-start justify-between gap-3">
-          <div ref={qRef} className="prose prose-sm dark:prose-invert" />
+          <div
+            ref={qRef}
+            className="prose prose-sm dark:prose-invert"
+            title={hasAnswer ? "Doppelklick zeigt/versteckt die Antwort" : undefined}
+          />
           <Button
             type="button"
             variant={starred ? "secondary" : "ghost"}
@@ -123,13 +136,12 @@ export default function CardMarkdown({
         )}
       </CardHeader>
 
-      {card.a && (
-        <CardContent className="space-y-4 pt-4">
-          {!showAnswer ? (
-            <Button onClick={handleShowAnswer} className="w-full sm:w-auto">
-              Antwort anzeigen
-            </Button>
-          ) : (
+      <CardContent className="flex gap-4 pt-2">
+        <div
+          className="flex-1 space-y-4"
+          title={hasAnswer ? "Doppelklick zeigt/versteckt die Antwort" : undefined}
+        >
+          {hasAnswer && showAnswer && (
             <>
               <div ref={aRef} className="prose prose-sm dark:prose-invert" />
               {audioSources.answer && (
@@ -137,24 +149,59 @@ export default function CardMarkdown({
                   <track kind="captions" />
                 </audio>
               )}
-              <div className="flex flex-wrap gap-2">
-                <Button type="button" variant="outline" onClick={handleLike} className="gap-2">
-                  <ArrowUp className="h-4 w-4" />
-                  <span>Like ({likeCount})</span>
-                </Button>
-                <Button type="button" variant="outline" onClick={handleDislike} className="gap-2">
-                  <ArrowDown className="h-4 w-4" />
-                  <span>Dislike ({dislikeCount})</span>
-                </Button>
-              </div>
             </>
           )}
-        </CardContent>
-      )}
+        </div>
+        <div className="flex flex-col items-center justify-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={handleLike}
+            disabled={reactionsDisabled}
+            className="rounded-full"
+            aria-label="Karte liken"
+          >
+            <ArrowUp className="h-4 w-4" />
+          </Button>
+          <div className="text-xs text-muted-foreground">{likeCount}</div>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={handleDislike}
+            disabled={reactionsDisabled}
+            className="rounded-full"
+            aria-label="Karte disliken"
+          >
+            <ArrowDown className="h-4 w-4" />
+          </Button>
+          <div className="text-xs text-muted-foreground">{dislikeCount}</div>
+        </div>
+      </CardContent>
 
-      <Separator className="mx-6" />
       <CardFooter className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <span className="truncate" title={card.file}>{card.file}</span>
+        <Breadcrumb className="max-w-full">
+          <BreadcrumbList>
+            {breadcrumbSegments.map((segment, index) => {
+              const isLast = index === breadcrumbSegments.length - 1;
+              return (
+                <React.Fragment key={`${card.file}-${segment}-${index}`}>
+                  <BreadcrumbItem>
+                    {isLast ? (
+                      <BreadcrumbPage className="truncate" aria-current="page">{segment}</BreadcrumbPage>
+                    ) : (
+                      <BreadcrumbLink className="truncate" tabIndex={-1} role="presentation">
+                        {segment}
+                      </BreadcrumbLink>
+                    )}
+                  </BreadcrumbItem>
+                  {!isLast && <BreadcrumbSeparator className="px-0" />}
+                </React.Fragment>
+              );
+            })}
+          </BreadcrumbList>
+        </Breadcrumb>
         <span>
           {clickCount} Klick{clickCount === 1 ? "" : "s"}
         </span>
