@@ -24,6 +24,9 @@
     --destructive-foreground: 210 40% 98%;
     --ring: 222.2 47.4% 11.2%;
     --radius: 0.5rem;
+    --chart-1: 222.2 47.4% 11.2%;
+    --chart-2: 330 81% 60%;
+    --chart-3: 0 72% 60%;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -49,6 +52,9 @@
     --destructive: 0 72% 60%;
     --destructive-foreground: 210 40% 98%;
     --ring: 216 92% 60%;
+    --chart-1: 216 92% 60%;
+    --chart-2: 291 70% 70%;
+    --chart-3: 0 72% 60%;
   }
 
   .voka-root * {

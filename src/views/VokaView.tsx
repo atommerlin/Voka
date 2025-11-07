@@ -6,6 +6,7 @@ import { RotateCcw } from "lucide-react";
 import { VIEW_TYPE_VOKA } from "./viewType";
 import { CardClickStore } from "../data/clickStore";
 import { CardCacheBridge } from "../data/cardCache";
+import { ActivityChart } from "../components/ActivityChart";
 import CardMarkdown from "../components/CardMarkdown";
 import { Card } from "../types";
 import { SettingsBridge, VokaPluginSettings } from "../settings";
@@ -108,6 +109,10 @@ function VokaTab({
   const cooldownMs = React.useMemo(
     () => Math.max(0, (settings.clickCooldownMinutes ?? 0) * 60_000),
     [settings.clickCooldownMinutes],
+  );
+  const activityData = React.useMemo(
+    () => clickStore.getDailyActivity(90),
+    [clickStore, cardMeta],
   );
 
   React.useEffect(() => {
@@ -239,20 +244,7 @@ function VokaTab({
         </div>
         <div className="voka-toolbar">
           {folders.length > 0 && (
-            
-            <div className="flex  flex-col gap-1">
-              <div className="flex  flex-col gap-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Reload</span>
-            <button
-              type="button"
-              onClick={handleReloadCards}
-              disabled={reloading}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-sm transition hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <RotateCcw className={reloading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
-              
-            </button>
-          </div>
+            <div className="flex min-w-[180px] flex-col gap-1">
               <label htmlFor="folder-filter" className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                 Ordner
               </label>
@@ -311,8 +303,20 @@ function VokaTab({
             />
             <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Nur Favoriten</span>
           </label>
-          
+          <div className="flex min-w-[150px] flex-col gap-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Aktualisieren</span>
+            <button
+              type="button"
+              onClick={handleReloadCards}
+              disabled={reloading}
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-sm transition hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <RotateCcw className={reloading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
+              Neu laden
+            </button>
+          </div>
         </div>
+        <ActivityChart data={activityData} />
         <div className="voka-grid">
           {visibleCards.map(c => (
             <CardMarkdown

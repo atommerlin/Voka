@@ -27,7 +27,9 @@
       ],
       "starred": false,
       "likes": 4,
-      "dislikes": 5
+      "dislikes": 5,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "77b854ac-cd41-4c0a-b21a-6b2e6573f66e": {
       "clicks": [
@@ -45,7 +47,9 @@
       ],
       "starred": false,
       "likes": 1,
-      "dislikes": 0
+      "dislikes": 0,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "bff525fb-8a9b-4dea-bce4-a522ee796666": {
       "clicks": [
@@ -62,7 +66,9 @@
       ],
       "starred": false,
       "likes": 0,
-      "dislikes": 0
+      "dislikes": 0,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "2c9db73b-1e22-4b9f-b4cf-4f7990614f8a": {
       "clicks": [
@@ -79,7 +85,9 @@
       ],
       "starred": false,
       "likes": 0,
-      "dislikes": 0
+      "dislikes": 0,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "f9f3a6c9-81a4-4515-a7a8-84e35ec4563c": {
       "clicks": [
@@ -98,7 +106,9 @@
       ],
       "starred": true,
       "likes": 2,
-      "dislikes": 1
+      "dislikes": 1,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "702dd4e8-14b8-4608-abfd-4391691c9067": {
       "clicks": [
@@ -116,7 +126,9 @@
       ],
       "starred": true,
       "likes": 8,
-      "dislikes": 8
+      "dislikes": 8,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "ed72f76b-26e9-4c9a-b55b-678aa1bce745": {
       "clicks": [
@@ -135,7 +147,9 @@
       ],
       "starred": false,
       "likes": 0,
-      "dislikes": 1
+      "dislikes": 1,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "000d5eb7-5eda-47ea-ba69-5bf82feb8ede": {
       "clicks": [
@@ -144,7 +158,9 @@
       ],
       "starred": false,
       "likes": 0,
-      "dislikes": 0
+      "dislikes": 0,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "2025-10-24-20-21-32-384": {
       "clicks": [
@@ -152,7 +168,9 @@
       ],
       "starred": false,
       "likes": 0,
-      "dislikes": 0
+      "dislikes": 0,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "2025-10-25-15-16-44-320": {
       "clicks": [
@@ -164,7 +182,9 @@
       ],
       "starred": false,
       "likes": 2,
-      "dislikes": 0
+      "dislikes": 0,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "2025-10-25-15-19-08-950": {
       "clicks": [
@@ -174,7 +194,9 @@
       ],
       "starred": false,
       "likes": 0,
-      "dislikes": 0
+      "dislikes": 0,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "2025-10-25-15-36-32-824": {
       "clicks": [
@@ -221,11 +243,23 @@
         1762525916990,
         1762526779165,
         1762527275176,
-        1762527412773
+        1762527412773,
+        1762529758647,
+        1762530016807
       ],
       "starred": true,
-      "likes": 10,
-      "dislikes": 8
+      "likes": 14,
+      "dislikes": 10,
+      "likeEvents": [
+        1762529759747,
+        1762529760380,
+        1762530020029,
+        1762530020776
+      ],
+      "dislikeEvents": [
+        1762530021868,
+        1762530022239
+      ]
     },
     "2025-10-25-15-33-37-694": {
       "clicks": [
@@ -280,7 +314,9 @@
       ],
       "starred": true,
       "likes": 5,
-      "dislikes": 2
+      "dislikes": 2,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "2025-10-25-16-15-40-606": {
       "clicks": [
@@ -312,7 +348,9 @@
       ],
       "starred": true,
       "likes": 4,
-      "dislikes": 2
+      "dislikes": 2,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "2025-10-25-15-59-08-895": {
       "clicks": [
@@ -399,11 +437,14 @@
         1762525915072,
         1762526250387,
         1762526775653,
-        1762527877928
+        1762527877928,
+        1762529677687
       ],
       "starred": true,
       "likes": 27,
-      "dislikes": 21
+      "dislikes": 21,
+      "likeEvents": [],
+      "dislikeEvents": []
     },
     "2025-10-25-16-18-17-326": {
       "clicks": [
@@ -433,11 +474,18 @@
         1761437956425,
         1761443562525,
         1762526785666,
-        1762527917107
+        1762527917107,
+        1762529777789
       ],
       "starred": false,
       "likes": 8,
-      "dislikes": 0
+      "dislikes": 3,
+      "likeEvents": [],
+      "dislikeEvents": [
+        1762529778838,
+        1762529779327,
+        1762529779520
+      ]
     },
     "2025-10-25-16-52-15-129": {
       "clicks": [
@@ -480,7 +528,9 @@
       ],
       "starred": false,
       "likes": 10,
-      "dislikes": 6
+      "dislikes": 6,
+      "likeEvents": [],
+      "dislikeEvents": []
     }
   },
   "cardCache": {
@@ -490,11 +540,11 @@
       "id": "2025-10-25-15-59-08-895",
       "file": "VWK/Definitionen/hallo welt.md"
     },
-    "2025-10-25-15-36-32-824": {
-      "q": "**Definition:** Reichardt-Detektor",
-      "a": "Das Bewegungssehen gehört zur visuellen Wahrnehmung und ist die Fähigkeit, Bewegung wahrzunehmen.",
-      "id": "2025-10-25-15-36-32-824",
-      "file": "VWK/Definitionen/Reichardt-Detektor.md"
+    "2025-10-25-16-15-40-606": {
+      "q": "**Definition:** Lebewesen",
+      "a": "Lebewesen sind organisierte Einheiten, die unter anderem zu Stoffwechsel, Fortpflanzung, Reizbarkeit, Wachstum und Evolution fähig sind.",
+      "id": "2025-10-25-16-15-40-606",
+      "file": "VWK/Definitionen/Lebewesen.md"
     },
     "2025-10-25-15-33-37-694": {
       "q": "**Definition:** Photosensoren",
@@ -502,23 +552,11 @@
       "id": "2025-10-25-15-33-37-694",
       "file": "VWK/Definitionen/Photosensoren.md"
     },
-    "2025-10-25-16-15-40-606": {
-      "q": "**Definition:** Lebewesen",
-      "a": "Lebewesen sind organisierte Einheiten, die unter anderem zu Stoffwechsel, Fortpflanzung, Reizbarkeit, Wachstum und Evolution fähig sind.",
-      "id": "2025-10-25-16-15-40-606",
-      "file": "VWK/Definitionen/Lebewesen.md"
-    },
-    "2025-10-25-16-56-42-549": {
-      "q": "**Definition:** tuple",
-      "a": "Der Begriff Tupel ist in der Informatik mehrfach besetzt und dient der Bezeichnung verschiedenartiger Konzepte.",
-      "id": "2025-10-25-16-56-42-549",
-      "file": "Definitionen/tuple.md"
-    },
-    "2025-10-25-16-56-03-432": {
-      "q": "**Definition:** python touple",
-      "a": "",
-      "id": "2025-10-25-16-56-03-432",
-      "file": "Definitionen/python touple.md"
+    "2025-10-25-15-36-32-824": {
+      "q": "**Definition:** Reichardt-Detektor",
+      "a": "Das Bewegungssehen gehört zur visuellen Wahrnehmung und ist die Fähigkeit, Bewegung wahrzunehmen.",
+      "id": "2025-10-25-15-36-32-824",
+      "file": "VWK/Definitionen/Reichardt-Detektor.md"
     },
     "2025-10-27-18-14-15-011": {
       "q": "**Definition:** machen",
@@ -526,17 +564,29 @@
       "id": "2025-10-27-18-14-15-011",
       "file": "Definitionen/machen.md"
     },
-    "2025-11-07-15-24-06-504": {
-      "q": "**Definition:** cloudrun",
-      "a": "",
-      "id": "2025-11-07-15-24-06-504",
-      "file": "Definitionen/cloudrun.md"
+    "2025-10-25-16-56-42-549": {
+      "q": "**Definition:** tuple",
+      "a": "Der Begriff Tupel ist in der Informatik mehrfach besetzt und dient der Bezeichnung verschiedenartiger Konzepte.",
+      "id": "2025-10-25-16-56-42-549",
+      "file": "Definitionen/tuple.md"
     },
     "2025-11-07-15-24-38-810": {
       "q": "**Definition:** Zusammenfassung",
       "a": "",
       "id": "2025-11-07-15-24-38-810",
       "file": "Definitionen/Zusammenfassung.md"
+    },
+    "2025-11-07-15-24-06-504": {
+      "q": "**Definition:** cloudrun",
+      "a": "",
+      "id": "2025-11-07-15-24-06-504",
+      "file": "Definitionen/cloudrun.md"
+    },
+    "2025-10-25-16-56-03-432": {
+      "q": "**Definition:** python touple",
+      "a": "",
+      "id": "2025-10-25-16-56-03-432",
+      "file": "Definitionen/python touple.md"
     },
     "2025-10-25-16-18-17-326": {
       "q": "**Definition:** Visuelles system",
