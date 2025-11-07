@@ -8,7 +8,7 @@ import { DEFAULT_SETTINGS, VokaPluginSettings, VokaSettingTab } from "./settings
 export default class ReactVokaPlugin extends Plugin {
   private clickStore!: CardClickStore;
   private cardCache!: CardCache;
-  private data: StoredData = { cardClicks: {}, cardCache: {}, settings: { ...DEFAULT_SETTINGS } };
+  private data: StoredData = { cards: {}, cardCache: {}, settings: { ...DEFAULT_SETTINGS } };
   public settings: VokaPluginSettings = { ...DEFAULT_SETTINGS };
   private readonly settingsListeners = new Set<(settings: VokaPluginSettings) => void>();
 
@@ -55,12 +55,13 @@ export default class ReactVokaPlugin extends Plugin {
 
   private async prepareData() {
     const raw = await this.loadData();
+    const clickPayload = extractClickStorePayload(raw);
     this.data = normalizeStoredData(raw);
     this.settings = this.data.settings;
     this.clickStore = new CardClickStore(
-      { cardClicks: this.data.cardClicks },
+      clickPayload,
       async (payload) => {
-        this.data.cardClicks = payload.cardClicks;
+        this.data.cards = payload.cards;
         await this.saveData(this.data);
       },
     );
@@ -72,8 +73,12 @@ export default class ReactVokaPlugin extends Plugin {
         await this.saveData(this.data);
       },
     );
-    if (this.cardCache.getCards().length === 0) {
-      await this.cardCache.reload();
+    const cachedCards = this.cardCache.getCards();
+    if (cachedCards.length === 0) {
+      const fresh = await this.cardCache.reload();
+      await this.clickStore.syncMetadata(fresh);
+    } else {
+      await this.clickStore.syncMetadata(cachedCards);
     }
   }
 
@@ -106,23 +111,36 @@ export default class ReactVokaPlugin extends Plugin {
 }
 
 type StoredData = {
-  cardClicks: ClickStoreData["cardClicks"];
+  cards: ClickStoreData["cards"];
   cardCache: CardCacheData;
   settings: VokaPluginSettings;
 };
 
 function normalizeStoredData(input: unknown): StoredData {
   if (!input || typeof input !== "object") return cloneDefaults();
-  const maybe = input as Partial<Record<keyof StoredData, unknown>>;
-  const cardClicks = extractCardClicks(maybe.cardClicks);
+  const maybe = input as Partial<Record<keyof StoredData, unknown>> & { cardClicks?: unknown };
+  const cards = extractCards(maybe.cards);
   const cardCache = extractCardCache(maybe.cardCache);
   const settings = extractSettings(maybe.settings);
-  return { cardClicks, cardCache, settings };
+  return { cards, cardCache, settings };
 }
 
-function extractCardClicks(value: unknown): ClickStoreData["cardClicks"] {
-  if (value && typeof value === "object") return value as ClickStoreData["cardClicks"];
+function extractCards(value: unknown): ClickStoreData["cards"] {
+  if (value && typeof value === "object") return value as ClickStoreData["cards"];
   return {};
+}
+
+function extractClickStorePayload(value: unknown): ClickStoreData | { cardClicks: Record<string, unknown> } {
+  if (value && typeof value === "object") {
+    const maybe = value as { cards?: unknown; cardClicks?: unknown };
+    if (maybe.cards && typeof maybe.cards === "object") {
+      return { cards: maybe.cards as ClickStoreData["cards"] };
+    }
+    if (maybe.cardClicks && typeof maybe.cardClicks === "object") {
+      return { cardClicks: maybe.cardClicks as Record<string, unknown> };
+    }
+  }
+  return { cards: {} };
 }
 
 function extractCardCache(value: unknown): CardCacheData {
@@ -162,7 +180,7 @@ function normalizeCooldownMinutes(value: unknown): number {
 
 function cloneDefaults(): StoredData {
   return {
-    cardClicks: {},
+    cards: {},
     cardCache: {},
     settings: { ...DEFAULT_SETTINGS },
   };

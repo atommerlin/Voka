@@ -146,11 +146,12 @@ function VokaTab({
   const handleReloadCards = React.useCallback(async () => {
     setReloading(true);
     try {
-      await cardCache.reload();
+      const fresh = await cardCache.reload();
+      await clickStore.syncMetadata(fresh);
     } finally {
       setReloading(false);
     }
-  }, [cardCache]);
+  }, [cardCache, clickStore]);
 
   const handleReveal = React.useCallback(async (cardId: string) => {
     const updated = await clickStore.recordClick(cardId, Date.now(), cooldownMs);

@@ -1,25 +1,48 @@
-export type ClickStoreData = {
-  cardClicks: Record<string, PersistedCard>;
+import { Card } from "../types";
+
+export type DailyCounter = Record<string, number>;
+
+export type StoredCard = {
+  q: string;
+  a?: string;
+  file: string;
+  starred: boolean;
+  clicks: DailyCounter;
+  likes: DailyCounter;
+  dislikes: DailyCounter;
+  lastClickAt?: number;
 };
 
-type PersistedCard = Partial<CardState> | number[];
+export type ClickStoreData = {
+  cards: Record<string, StoredCard>;
+};
 
-export type CardState = {
+type LegacyClickStoreData = {
+  cardClicks?: Record<string, LegacyPersistedCard>;
+};
+
+type LegacyPersistedCard = Partial<LegacyCardState> | number[];
+
+type LegacyCardState = {
   clicks: number[];
   starred: boolean;
   likes: number;
   dislikes: number;
-  likeEvents: number[];
-  dislikeEvents: number[];
+  likeEvents?: number[];
+  dislikeEvents?: number[];
 };
 
+export type CardState = StoredCard;
+
 const DEFAULT_CARD_STATE: CardState = {
-  clicks: [],
+  q: "",
+  a: undefined,
+  file: "",
   starred: false,
-  likes: 0,
-  dislikes: 0,
-  likeEvents: [],
-  dislikeEvents: [],
+  clicks: {},
+  likes: {},
+  dislikes: {},
+  lastClickAt: undefined,
 };
 
 export type DailyActivityPoint = {
@@ -34,7 +57,7 @@ export class CardClickStore {
   private readonly persist: (data: ClickStoreData) => Promise<void>;
 
   constructor(
-    initial: ClickStoreData | null | undefined,
+    initial: ClickStoreData | LegacyClickStoreData | null | undefined,
     persist: (data: ClickStoreData) => Promise<void>,
   ) {
     this.data = normalize(initial);
@@ -42,12 +65,9 @@ export class CardClickStore {
   }
 
   getCount(cardId: string): number {
-    return this.data[cardId]?.clicks.length ?? 0;
-  }
-
-  getTimestamps(cardId: string): number[] {
-    const original = this.data[cardId]?.clicks;
-    return original ? [...original] : [];
+    const entry = this.data[cardId];
+    if (!entry) return 0;
+    return sumTimeline(entry.clicks);
   }
 
   isStarred(cardId: string): boolean {
@@ -57,20 +77,20 @@ export class CardClickStore {
   getReactions(cardId: string): { likes: number; dislikes: number } {
     const entry = this.data[cardId];
     return {
-      likes: entry?.likes ?? 0,
-      dislikes: entry?.dislikes ?? 0,
+      likes: entry ? sumTimeline(entry.likes) : 0,
+      dislikes: entry ? sumTimeline(entry.dislikes) : 0,
     };
   }
 
   async recordClick(cardId: string, timestamp = Date.now(), cooldownMs = 0): Promise<number> {
     const entry = this.ensure(cardId);
-    if (cooldownMs > 0) {
-      const last = entry.clicks[entry.clicks.length - 1];
-      if (last && timestamp - last < cooldownMs) return entry.clicks.length;
+    if (cooldownMs > 0 && entry.lastClickAt && timestamp - entry.lastClickAt < cooldownMs) {
+      return sumTimeline(entry.clicks);
     }
-    entry.clicks.push(timestamp);
+    entry.lastClickAt = timestamp;
+    incrementTimeline(entry.clicks, timestamp);
     await this.save();
-    return entry.clicks.length;
+    return sumTimeline(entry.clicks);
   }
 
   async toggleStar(cardId: string): Promise<boolean> {
@@ -83,49 +103,50 @@ export class CardClickStore {
   async addReaction(cardId: string, reaction: "like" | "dislike"): Promise<{ likes: number; dislikes: number }> {
     const entry = this.ensure(cardId);
     const timestamp = Date.now();
-    if (reaction === "like") {
-      entry.likes += 1;
-      entry.likeEvents.push(timestamp);
-    } else {
-      entry.dislikes += 1;
-      entry.dislikeEvents.push(timestamp);
-    }
+    if (reaction === "like") incrementTimeline(entry.likes, timestamp);
+    else incrementTimeline(entry.dislikes, timestamp);
     await this.save();
-    return { likes: entry.likes, dislikes: entry.dislikes };
+    return { likes: sumTimeline(entry.likes), dislikes: sumTimeline(entry.dislikes) };
   }
 
   getDailyActivity(days = 14): DailyActivityPoint[] {
     const safeDays = Math.max(1, Math.min(90, Math.floor(days)));
     const end = startOfDay(Date.now());
     const start = end - (safeDays - 1) * DAY_IN_MS;
-    const buckets = new Map<number, DailyActivityPoint>();
+    const buckets = new Map<string, DailyActivityPoint>();
     for (let i = 0; i < safeDays; i += 1) {
-      const dayStart = start + i * DAY_IN_MS;
-      buckets.set(dayStart, {
-        day: formatDay(dayStart),
-        clicks: 0,
-        likes: 0,
-        dislikes: 0,
-      });
+      const day = formatDay(start + i * DAY_IN_MS);
+      buckets.set(day, { day, clicks: 0, likes: 0, dislikes: 0 });
     }
 
-    const accumulate = (timestamps: number[], key: "clicks" | "likes" | "dislikes") => {
-      for (const ts of timestamps) {
-        if (!Number.isFinite(ts)) continue;
-        const dayKey = startOfDay(ts);
-        if (dayKey < start || dayKey > end) continue;
-        const bucket = buckets.get(dayKey);
-        if (bucket) bucket[key] += 1;
+    const accumulate = (timeline: DailyCounter, key: "clicks" | "likes" | "dislikes") => {
+      for (const [day, value] of Object.entries(timeline)) {
+        const bucket = buckets.get(day);
+        if (bucket) bucket[key] += value ?? 0;
       }
     };
 
     for (const entry of Object.values(this.data)) {
       accumulate(entry.clicks, "clicks");
-      accumulate(entry.likeEvents, "likes");
-      accumulate(entry.dislikeEvents, "dislikes");
+      accumulate(entry.likes, "likes");
+      accumulate(entry.dislikes, "dislikes");
     }
 
-    return Array.from(buckets.keys()).sort((a, b) => a - b).map((key) => buckets.get(key)!);
+    return Array.from(buckets.values());
+  }
+
+  async syncMetadata(cards: Card[]): Promise<void> {
+    let changed = false;
+    for (const card of cards) {
+      const entry = this.ensure(card.id);
+      if (entry.q !== card.q || entry.a !== card.a || entry.file !== card.file) {
+        entry.q = card.q;
+        entry.a = card.a;
+        entry.file = card.file;
+        changed = true;
+      }
+    }
+    if (changed) await this.save();
   }
 
   private ensure(cardId: string): CardState {
@@ -141,47 +162,41 @@ export class CardClickStore {
   }
 }
 
-function normalize(input: ClickStoreData | null | undefined): Record<string, CardState> {
-  const out: Record<string, CardState> = {};
-  if (!input || typeof input !== "object") return out;
-  const source = input.cardClicks;
-  if (!source || typeof source !== "object") return out;
-
-  for (const [cardId, value] of Object.entries(source)) {
-    const base = createDefaultState();
-    if (Array.isArray(value)) {
-      base.clicks = value.filter(isNumber);
-    } else if (value && typeof value === "object") {
-      if (Array.isArray(value.clicks)) base.clicks = value.clicks.filter(isNumber);
-      base.starred = Boolean(value.starred);
-      base.likes = isNumber(value.likes) ? Math.max(0, Math.floor(value.likes)) : 0;
-      base.dislikes = isNumber(value.dislikes) ? Math.max(0, Math.floor(value.dislikes)) : 0;
-      if (Array.isArray((value as CardState).likeEvents)) {
-        base.likeEvents = (value as CardState).likeEvents.filter(isNumber);
-      }
-      if (Array.isArray((value as CardState).dislikeEvents)) {
-        base.dislikeEvents = (value as CardState).dislikeEvents.filter(isNumber);
-      }
-    }
-    out[cardId] = base;
+function normalize(input: ClickStoreData | LegacyClickStoreData | null | undefined): Record<string, CardState> {
+  if (!input || typeof input !== "object") return {};
+  if ("cards" in input && input.cards) {
+    return Object.entries(input.cards).reduce<Record<string, CardState>>((acc, [id, value]) => {
+      acc[id] = normalizeCard(value);
+      return acc;
+    }, {});
   }
-
-  return out;
+  if ("cardClicks" in input && input.cardClicks) {
+    return Object.entries(input.cardClicks).reduce<Record<string, CardState>>((acc, [id, value]) => {
+      acc[id] = convertLegacyCard(value);
+      return acc;
+    }, {});
+  }
+  return {};
 }
 
 function serialize(data: Record<string, CardState>): ClickStoreData {
-  const cardClicks: Record<string, CardState> = {};
-  for (const [id, value] of Object.entries(data)) {
-    cardClicks[id] = {
-      clicks: [...value.clicks],
-      starred: value.starred,
-      likes: value.likes,
-      dislikes: value.dislikes,
-      likeEvents: [...value.likeEvents],
-      dislikeEvents: [...value.dislikeEvents],
-    };
-  }
-  return { cardClicks };
+  return {
+    cards: Object.fromEntries(
+      Object.entries(data).map(([id, value]) => [
+        id,
+        {
+          q: value.q,
+          a: value.a,
+          file: value.file,
+          starred: value.starred,
+          clicks: { ...value.clicks },
+          likes: { ...value.likes },
+          dislikes: { ...value.dislikes },
+          lastClickAt: value.lastClickAt,
+        },
+      ]),
+    ),
+  };
 }
 
 function isNumber(value: unknown): value is number {
@@ -190,12 +205,14 @@ function isNumber(value: unknown): value is number {
 
 function createDefaultState(): CardState {
   return {
-    clicks: [],
+    q: DEFAULT_CARD_STATE.q,
+    a: DEFAULT_CARD_STATE.a,
+    file: DEFAULT_CARD_STATE.file,
     starred: DEFAULT_CARD_STATE.starred,
-    likes: DEFAULT_CARD_STATE.likes,
-    dislikes: DEFAULT_CARD_STATE.dislikes,
-    likeEvents: [],
-    dislikeEvents: [],
+    clicks: {},
+    likes: {},
+    dislikes: {},
+    lastClickAt: undefined,
   };
 }
 
@@ -209,4 +226,66 @@ function startOfDay(timestamp: number): number {
 
 function formatDay(timestamp: number): string {
   return new Date(timestamp).toISOString().slice(0, 10);
+}
+
+function incrementTimeline(timeline: DailyCounter, timestamp: number) {
+  const day = formatDay(timestamp);
+  timeline[day] = (timeline[day] ?? 0) + 1;
+}
+
+function sumTimeline(timeline: DailyCounter): number {
+  return Object.values(timeline).reduce((sum, value) => sum + (value ?? 0), 0);
+}
+
+function normalizeCard(card: StoredCard): CardState {
+  return {
+    q: typeof card.q === "string" ? card.q : "",
+    a: typeof card.a === "string" ? card.a : undefined,
+    file: typeof card.file === "string" ? card.file : "",
+    starred: Boolean(card.starred),
+    clicks: normalizeTimeline(card.clicks),
+    likes: normalizeTimeline(card.likes),
+    dislikes: normalizeTimeline(card.dislikes),
+    lastClickAt: isNumber(card.lastClickAt) ? card.lastClickAt : undefined,
+  };
+}
+
+function normalizeTimeline(timeline: DailyCounter | undefined): DailyCounter {
+  if (!timeline || typeof timeline !== "object") return {};
+  const out: DailyCounter = {};
+  for (const [day, value] of Object.entries(timeline)) {
+    if (typeof day !== "string" || !isNumber(value)) continue;
+    out[day] = Math.max(0, Math.floor(value));
+  }
+  return out;
+}
+
+function convertLegacyCard(value: LegacyPersistedCard): CardState {
+  const base = createDefaultState();
+  if (Array.isArray(value)) {
+    base.clicks = timestampsToTimeline(value);
+    return base;
+  }
+  if (value && typeof value === "object") {
+    if (Array.isArray(value.clicks)) base.clicks = timestampsToTimeline(value.clicks);
+    base.starred = Boolean(value.starred);
+    base.likes = value.likeEvents ? timestampsToTimeline(value.likeEvents) : totalsToTimeline(value.likes);
+    base.dislikes = value.dislikeEvents ? timestampsToTimeline(value.dislikeEvents) : totalsToTimeline(value.dislikes);
+  }
+  return base;
+}
+
+function timestampsToTimeline(values: number[]): DailyCounter {
+  const out: DailyCounter = {};
+  for (const ts of values) {
+    if (!isNumber(ts)) continue;
+    incrementTimeline(out, ts);
+  }
+  return out;
+}
+
+function totalsToTimeline(total: number | undefined): DailyCounter {
+  if (!isNumber(total) || total <= 0) return {};
+  const day = formatDay(Date.now());
+  return { [day]: Math.floor(total) };
 }
