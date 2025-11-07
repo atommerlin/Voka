@@ -219,7 +219,9 @@
         1761442998424,
         1761482219642,
         1762525916990,
-        1762526779165
+        1762526779165,
+        1762527275176,
+        1762527412773
       ],
       "starred": true,
       "likes": 10,
@@ -271,7 +273,10 @@
         1761422464234,
         1761423004373,
         1761437938059,
-        1762526847602
+        1762526847602,
+        1762527259139,
+        1762527757129,
+        1762527912350
       ],
       "starred": true,
       "likes": 5,
@@ -301,10 +306,12 @@
         1761422666740,
         1761438122790,
         1761443003858,
-        1762526794083
+        1762526794083,
+        1762527783924,
+        1762528070228
       ],
       "starred": true,
-      "likes": 2,
+      "likes": 4,
       "dislikes": 2
     },
     "2025-10-25-15-59-08-895": {
@@ -391,7 +398,8 @@
         1761443568493,
         1762525915072,
         1762526250387,
-        1762526775653
+        1762526775653,
+        1762527877928
       ],
       "starred": true,
       "likes": 27,
@@ -424,7 +432,8 @@
         1761431381154,
         1761437956425,
         1761443562525,
-        1762526785666
+        1762526785666,
+        1762527917107
       ],
       "starred": false,
       "likes": 8,
@@ -472,6 +481,68 @@
       "starred": false,
       "likes": 10,
       "dislikes": 6
+    }
+  },
+  "cardCache": {
+    "2025-10-25-15-59-08-895": {
+      "q": "**Definition:** hallo welt",
+      "a": "aaah\n$$\n    \\mathbf{x}_n = \\begin{bmatrix} x_n \\\\ y_n \\\\ z_n \\end{bmatrix} \\quad \\text{and} \\quad \\nabla_\\mathbf{x} f(\\mathbf{x}) = \\begin{bmatrix} \\frac{\\partial f(x, y, z)}{\\partial x} \\\\ \\frac{\\partial f(x, y, z)}{\\partial y} \\\\ \\frac{\\partial f(x, y, z)}{\\partial z} \\end{bmatrix}\n    \\qquad \\rightarrow \\qquad \\Delta \\mathbf{x} = - \\eta \\, \\nabla_\\mathbf{x} f(\\mathbf{x}_n)\n$$",
+      "id": "2025-10-25-15-59-08-895",
+      "file": "VWK/Definitionen/hallo welt.md"
+    },
+    "2025-10-25-15-36-32-824": {
+      "q": "**Definition:** Reichardt-Detektor",
+      "a": "Das Bewegungssehen gehört zur visuellen Wahrnehmung und ist die Fähigkeit, Bewegung wahrzunehmen.",
+      "id": "2025-10-25-15-36-32-824",
+      "file": "VWK/Definitionen/Reichardt-Detektor.md"
+    },
+    "2025-10-25-15-33-37-694": {
+      "q": "**Definition:** Photosensoren",
+      "a": "Wahrnehmung ist bei [[Lebewesen]] der Prozess und das subjektive Ergebnis der Informationsgewinnung (Rezeption) und -verarbeitung von Reizen aus der Umwelt und aus dem Körperinneren.\n![[1.pdf]]",
+      "id": "2025-10-25-15-33-37-694",
+      "file": "VWK/Definitionen/Photosensoren.md"
+    },
+    "2025-10-25-16-15-40-606": {
+      "q": "**Definition:** Lebewesen",
+      "a": "Lebewesen sind organisierte Einheiten, die unter anderem zu Stoffwechsel, Fortpflanzung, Reizbarkeit, Wachstum und Evolution fähig sind.",
+      "id": "2025-10-25-16-15-40-606",
+      "file": "VWK/Definitionen/Lebewesen.md"
+    },
+    "2025-10-25-16-56-42-549": {
+      "q": "**Definition:** tuple",
+      "a": "Der Begriff Tupel ist in der Informatik mehrfach besetzt und dient der Bezeichnung verschiedenartiger Konzepte.",
+      "id": "2025-10-25-16-56-42-549",
+      "file": "Definitionen/tuple.md"
+    },
+    "2025-10-25-16-56-03-432": {
+      "q": "**Definition:** python touple",
+      "a": "",
+      "id": "2025-10-25-16-56-03-432",
+      "file": "Definitionen/python touple.md"
+    },
+    "2025-10-27-18-14-15-011": {
+      "q": "**Definition:** machen",
+      "a": "Machen ist der Familienname folgender Personen:Arthur Machen (1863–1947), walisischer Fantasy-Schriftsteller\nEddie Machen (1932–1972), US-amerikanischer Boxer\nHervey Machen (1916–1994), US-amerikanischer Politiker\nJohn Gresham Machen (1881–1937), US-amerikanischer Theologe\nWillis Benson Machen (1810–1893), US-amerikanischer Politiker",
+      "id": "2025-10-27-18-14-15-011",
+      "file": "Definitionen/machen.md"
+    },
+    "2025-11-07-15-24-06-504": {
+      "q": "**Definition:** cloudrun",
+      "a": "",
+      "id": "2025-11-07-15-24-06-504",
+      "file": "Definitionen/cloudrun.md"
+    },
+    "2025-11-07-15-24-38-810": {
+      "q": "**Definition:** Zusammenfassung",
+      "a": "",
+      "id": "2025-11-07-15-24-38-810",
+      "file": "Definitionen/Zusammenfassung.md"
+    },
+    "2025-10-25-16-18-17-326": {
+      "q": "**Definition:** Visuelles system",
+      "a": "Das visuelle System ist der Teil eines Nervensystems, der visuelle Informationen verarbeitet.",
+      "id": "2025-10-25-16-18-17-326",
+      "file": "AWK/Definitionen/Visuelles system.md"
     }
   },
   "settings": {

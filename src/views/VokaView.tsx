@@ -2,9 +2,10 @@ import { ItemView, WorkspaceLeaf } from "obsidian";
 import type { App } from "obsidian";
 import React from "react";
 import { createRoot, Root } from "react-dom/client";
+import { RotateCcw } from "lucide-react";
 import { VIEW_TYPE_VOKA } from "./viewType";
-import { loadAllCards } from "../data/cards";
 import { CardClickStore } from "../data/clickStore";
+import { CardCacheBridge } from "../data/cardCache";
 import CardMarkdown from "../components/CardMarkdown";
 import { Card } from "../types";
 import { SettingsBridge, VokaPluginSettings } from "../settings";
@@ -12,14 +13,19 @@ import { SettingsBridge, VokaPluginSettings } from "../settings";
 export class VokaView extends ItemView {
   private root: Root | null = null;
   private readonly clickStore: CardClickStore;
+  private readonly cardCache: CardCacheBridge;
   private readonly settingsBridge: SettingsBridge;
   private unsubscribeSettings: (() => void) | null = null;
-  private reloadVersion = 0;
-  private latestSettings: VokaPluginSettings | null = null;
 
-  constructor(leaf: WorkspaceLeaf, clickStore: CardClickStore, settingsBridge: SettingsBridge) {
+  constructor(
+    leaf: WorkspaceLeaf,
+    clickStore: CardClickStore,
+    cardCache: CardCacheBridge,
+    settingsBridge: SettingsBridge,
+  ) {
     super(leaf);
     this.clickStore = clickStore;
+    this.cardCache = cardCache;
     this.settingsBridge = settingsBridge;
   }
 
@@ -31,13 +37,6 @@ export class VokaView extends ItemView {
     container.addClass("voka-root");
     this.root = createRoot(container);
     this.unsubscribeSettings = this.settingsBridge.subscribe((settings) => this.renderReact(settings));
-
-    this.registerEvent(
-      this.app.workspace.on("active-leaf-change", (leaf) => {
-        if (leaf?.view === this) this.triggerReload();
-      }),
-    );
-
     this.registerDomEvent(this.contentEl, "click", (event) => this.handleLinkClick(event));
   }
 
@@ -48,22 +47,15 @@ export class VokaView extends ItemView {
   }
 
   private renderReact(settings: VokaPluginSettings) {
-    this.latestSettings = settings;
     this.root?.render(
       <VokaTab
         app={this.app}
         view={this}
         clickStore={this.clickStore}
+        cardCache={this.cardCache}
         settings={settings}
-        reloadKey={this.reloadVersion}
       />,
     );
-  }
-
-  private triggerReload() {
-    if (!this.root || !this.latestSettings) return;
-    this.reloadVersion += 1;
-    this.renderReact(this.latestSettings);
   }
 
   private handleLinkClick(event: MouseEvent) {
@@ -86,17 +78,18 @@ function VokaTab({
   app,
   view,
   clickStore,
+  cardCache,
   settings,
-  reloadKey,
 }: {
   app: App;
   view: ItemView;
   clickStore: CardClickStore;
+  cardCache: CardCacheBridge;
   settings: VokaPluginSettings;
-  reloadKey: number;
 }) {
-  const [cards, setCards] = React.useState<Card[]>([]);
-  const [loading, setLoading] = React.useState(true);
+  const [cards, setCards] = React.useState<Card[]>(() => cardCache.getCards());
+  const [loading, setLoading] = React.useState(() => cardCache.getCards().length === 0);
+  const [reloading, setReloading] = React.useState(false);
   const [cardMeta, setCardMeta] = React.useState<Record<string, CardMeta>>({});
   const [activeFolder, setActiveFolder] = React.useState<string>(ALL_FOLDERS);
   const [sortField, setSortField] = React.useState<SortField>("age");
@@ -104,9 +97,13 @@ function VokaTab({
   const [showStarredOnly, setShowStarredOnly] = React.useState(false);
 
   const includeFolders = React.useMemo(() => normalizeFolderList(settings.includeFolders), [settings]);
+  const allowedCards = React.useMemo(
+    () => filterCardsByFolders(cards, includeFolders),
+    [cards, includeFolders],
+  );
   const folders = React.useMemo(
-    () => buildFolderOptions(includeFolders, cards),
-    [includeFolders, cards],
+    () => buildFolderOptions(includeFolders, allowedCards),
+    [includeFolders, allowedCards],
   );
   const cooldownMs = React.useMemo(
     () => Math.max(0, (settings.clickCooldownMinutes ?? 0) * 60_000),
@@ -120,28 +117,35 @@ function VokaTab({
   }, [folders, activeFolder]);
 
   React.useEffect(() => {
-    setLoading(true);
-    let alive = true;
-    (async () => {
-      const all = await loadAllCards(app);
-      if (!alive) return;
-      const allowed = filterCardsByFolders(all, includeFolders);
-      setCards(allowed);
-      const initial: Record<string, CardMeta> = {};
-      for (const card of allowed) {
-        const reactions = clickStore.getReactions(card.id);
-        initial[card.id] = {
-          clickCount: clickStore.getCount(card.id),
-          starred: clickStore.isStarred(card.id),
-          likes: reactions.likes,
-          dislikes: reactions.dislikes,
-        };
-      }
-      setCardMeta(initial);
+    const unsubscribe = cardCache.subscribe((next) => {
+      setCards(next);
       setLoading(false);
-    })();
-    return () => { alive = false; };
-  }, [app, clickStore, includeFolders, reloadKey]);
+    });
+    return unsubscribe;
+  }, [cardCache]);
+
+  React.useEffect(() => {
+    const initial: Record<string, CardMeta> = {};
+    for (const card of allowedCards) {
+      const reactions = clickStore.getReactions(card.id);
+      initial[card.id] = {
+        clickCount: clickStore.getCount(card.id),
+        starred: clickStore.isStarred(card.id),
+        likes: reactions.likes,
+        dislikes: reactions.dislikes,
+      };
+    }
+    setCardMeta(initial);
+  }, [allowedCards, clickStore]);
+
+  const handleReloadCards = React.useCallback(async () => {
+    setReloading(true);
+    try {
+      await cardCache.reload();
+    } finally {
+      setReloading(false);
+    }
+  }, [cardCache]);
 
   const handleReveal = React.useCallback(async (cardId: string) => {
     const updated = await clickStore.recordClick(cardId, Date.now(), cooldownMs);
@@ -190,7 +194,7 @@ function VokaTab({
   );
 
   const visibleCards = React.useMemo(() => {
-    const filtered = cards.filter((card) => {
+    const filtered = allowedCards.filter((card) => {
       if (activeFolder !== ALL_FOLDERS && !isInFolder(card.file, activeFolder)) return false;
       if (showStarredOnly && !(cardMeta[card.id]?.starred ?? false)) return false;
       return true;
@@ -223,7 +227,7 @@ function VokaTab({
       if (valueA === valueB) return a.id.localeCompare(b.id);
       return (valueA - valueB) * directionFactor;
     });
-  }, [cards, activeFolder, showStarredOnly, cardMeta, sortField, sortDirection]);
+  }, [allowedCards, activeFolder, showStarredOnly, cardMeta, sortField, sortDirection]);
 
   if (loading) return <div className="p-6 text-sm text-muted-foreground">Lade Karten…</div>;
 
@@ -235,7 +239,20 @@ function VokaTab({
         </div>
         <div className="voka-toolbar">
           {folders.length > 0 && (
-            <div className="flex min-w-[180px] flex-col gap-1">
+            
+            <div className="flex  flex-col gap-1">
+              <div className="flex  flex-col gap-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Reload</span>
+            <button
+              type="button"
+              onClick={handleReloadCards}
+              disabled={reloading}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-sm transition hover:bg-accent hover:text-accent-foreground disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <RotateCcw className={reloading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
+              
+            </button>
+          </div>
               <label htmlFor="folder-filter" className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                 Ordner
               </label>
@@ -294,6 +311,7 @@ function VokaTab({
             />
             <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Nur Favoriten</span>
           </label>
+          
         </div>
         <div className="voka-grid">
           {visibleCards.map(c => (
