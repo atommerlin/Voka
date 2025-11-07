@@ -2,13 +2,12 @@ import { Plugin, WorkspaceLeaf } from "obsidian";
 import { VokaView } from "./views/VokaView";
 import { VIEW_TYPE_VOKA } from "./views/viewType";
 import { CardClickStore, ClickStoreData } from "./data/clickStore";
-import { CardCache, CardCacheData } from "./data/cardCache";
+import { loadAllCards } from "./data/cards";
 import { DEFAULT_SETTINGS, VokaPluginSettings, VokaSettingTab } from "./settings";
 
 export default class ReactVokaPlugin extends Plugin {
   private clickStore!: CardClickStore;
-  private cardCache!: CardCache;
-  private data: StoredData = { cards: {}, cardCache: {}, settings: { ...DEFAULT_SETTINGS } };
+  private data: StoredData = { cards: {}, settings: { ...DEFAULT_SETTINGS } };
   public settings: VokaPluginSettings = { ...DEFAULT_SETTINGS };
   private readonly settingsListeners = new Set<(settings: VokaPluginSettings) => void>();
 
@@ -17,7 +16,7 @@ export default class ReactVokaPlugin extends Plugin {
 
     this.registerView(
       VIEW_TYPE_VOKA,
-      (leaf: WorkspaceLeaf) => new VokaView(leaf, this.clickStore, this.cardCache, {
+      (leaf: WorkspaceLeaf) => new VokaView(leaf, this.clickStore, {
         getSettings: () => this.settings,
         subscribe: (callback) => this.subscribeSettings(callback),
       }),
@@ -65,20 +64,9 @@ export default class ReactVokaPlugin extends Plugin {
         await this.saveData(this.data);
       },
     );
-    this.cardCache = new CardCache(
-      this.app,
-      this.data.cardCache,
-      async (cache) => {
-        this.data.cardCache = cache;
-        await this.saveData(this.data);
-      },
-    );
-    const cachedCards = this.cardCache.getCards();
-    if (cachedCards.length === 0) {
-      const fresh = await this.cardCache.reload();
-      await this.clickStore.syncMetadata(fresh);
-    } else {
-      await this.clickStore.syncMetadata(cachedCards);
+    if (this.clickStore.getStoredCards().length === 0) {
+      const cards = await loadAllCards(this.app);
+      await this.clickStore.upsertCards(cards);
     }
   }
 
@@ -112,7 +100,6 @@ export default class ReactVokaPlugin extends Plugin {
 
 type StoredData = {
   cards: ClickStoreData["cards"];
-  cardCache: CardCacheData;
   settings: VokaPluginSettings;
 };
 
@@ -120,9 +107,8 @@ function normalizeStoredData(input: unknown): StoredData {
   if (!input || typeof input !== "object") return cloneDefaults();
   const maybe = input as Partial<Record<keyof StoredData, unknown>> & { cardClicks?: unknown };
   const cards = extractCards(maybe.cards);
-  const cardCache = extractCardCache(maybe.cardCache);
   const settings = extractSettings(maybe.settings);
-  return { cards, cardCache, settings };
+  return { cards, settings };
 }
 
 function extractCards(value: unknown): ClickStoreData["cards"] {
@@ -143,26 +129,6 @@ function extractClickStorePayload(value: unknown): ClickStoreData | { cardClicks
   return { cards: {} };
 }
 
-function extractCardCache(value: unknown): CardCacheData {
-  if (value && typeof value === "object") {
-    const entries = value as Record<string, unknown>;
-    const out: CardCacheData = {};
-    for (const [id, raw] of Object.entries(entries)) {
-      if (!raw || typeof raw !== "object") continue;
-      const maybe = raw as Partial<CardCacheData[string]>;
-      if (typeof maybe?.q !== "string" || typeof maybe?.id !== "string" || typeof maybe?.file !== "string") continue;
-      out[id] = {
-        q: maybe.q,
-        a: typeof maybe.a === "string" ? maybe.a : undefined,
-        id: maybe.id,
-        file: maybe.file,
-      };
-    }
-    return out;
-  }
-  return {};
-}
-
 function extractSettings(value: unknown): VokaPluginSettings {
   if (!value || typeof value !== "object") return { ...DEFAULT_SETTINGS };
   const maybe = value as Partial<VokaPluginSettings>;
@@ -181,7 +147,6 @@ function normalizeCooldownMinutes(value: unknown): number {
 function cloneDefaults(): StoredData {
   return {
     cards: {},
-    cardCache: {},
     settings: { ...DEFAULT_SETTINGS },
   };
 }

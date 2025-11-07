@@ -5,7 +5,7 @@ import { createRoot, Root } from "react-dom/client";
 import { RotateCcw } from "lucide-react";
 import { VIEW_TYPE_VOKA } from "./viewType";
 import { CardClickStore } from "../data/clickStore";
-import { CardCacheBridge } from "../data/cardCache";
+import { loadAllCards } from "../data/cards";
 import { ActivityChart } from "../components/ActivityChart";
 import CardMarkdown from "../components/CardMarkdown";
 import { Card } from "../types";
@@ -14,19 +14,16 @@ import { SettingsBridge, VokaPluginSettings } from "../settings";
 export class VokaView extends ItemView {
   private root: Root | null = null;
   private readonly clickStore: CardClickStore;
-  private readonly cardCache: CardCacheBridge;
   private readonly settingsBridge: SettingsBridge;
   private unsubscribeSettings: (() => void) | null = null;
 
   constructor(
     leaf: WorkspaceLeaf,
     clickStore: CardClickStore,
-    cardCache: CardCacheBridge,
     settingsBridge: SettingsBridge,
   ) {
     super(leaf);
     this.clickStore = clickStore;
-    this.cardCache = cardCache;
     this.settingsBridge = settingsBridge;
   }
 
@@ -53,7 +50,6 @@ export class VokaView extends ItemView {
         app={this.app}
         view={this}
         clickStore={this.clickStore}
-        cardCache={this.cardCache}
         settings={settings}
       />,
     );
@@ -79,17 +75,15 @@ function VokaTab({
   app,
   view,
   clickStore,
-  cardCache,
   settings,
 }: {
   app: App;
   view: ItemView;
   clickStore: CardClickStore;
-  cardCache: CardCacheBridge;
   settings: VokaPluginSettings;
 }) {
-  const [cards, setCards] = React.useState<Card[]>(() => cardCache.getCards());
-  const [loading, setLoading] = React.useState(() => cardCache.getCards().length === 0);
+  const [cards, setCards] = React.useState<Card[]>(() => clickStore.getStoredCards());
+  const [loading, setLoading] = React.useState(() => clickStore.getStoredCards().length === 0);
   const [reloading, setReloading] = React.useState(false);
   const [cardMeta, setCardMeta] = React.useState<Record<string, CardMeta>>({});
   const [activeFolder, setActiveFolder] = React.useState<string>(ALL_FOLDERS);
@@ -122,12 +116,22 @@ function VokaTab({
   }, [folders, activeFolder]);
 
   React.useEffect(() => {
-    const unsubscribe = cardCache.subscribe((next) => {
-      setCards(next);
+    if (cards.length > 0) {
       setLoading(false);
-    });
-    return unsubscribe;
-  }, [cardCache]);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      const fresh = await loadAllCards(app);
+      await clickStore.upsertCards(fresh);
+      if (!cancelled) {
+        setCards(clickStore.getStoredCards());
+        setLoading(false);
+      }
+    })().catch(() => { /* eslint-disable-line no-empty */ });
+    return () => { cancelled = true; };
+  }, [app, clickStore, cards.length]);
 
   React.useEffect(() => {
     const initial: Record<string, CardMeta> = {};
@@ -146,12 +150,14 @@ function VokaTab({
   const handleReloadCards = React.useCallback(async () => {
     setReloading(true);
     try {
-      const fresh = await cardCache.reload();
-      await clickStore.syncMetadata(fresh);
+      const fresh = await loadAllCards(app);
+      await clickStore.upsertCards(fresh);
+      setCards(clickStore.getStoredCards());
+      setLoading(false);
     } finally {
       setReloading(false);
     }
-  }, [cardCache, clickStore]);
+  }, [app, clickStore]);
 
   const handleReveal = React.useCallback(async (cardId: string) => {
     const updated = await clickStore.recordClick(cardId, Date.now(), cooldownMs);
@@ -240,6 +246,7 @@ function VokaTab({
   return (
     <div className="voka-layout">
       <div className="voka-stack">
+      <ActivityChart data={activityData} />
         <div className="text-sm text-muted-foreground">
           {visibleCards.length} Karten
         </div>
@@ -317,7 +324,7 @@ function VokaTab({
             </button>
           </div>
         </div>
-        <ActivityChart data={activityData} />
+        
         <div className="voka-grid">
           {visibleCards.map(c => (
             <CardMarkdown

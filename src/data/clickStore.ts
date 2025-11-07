@@ -18,10 +18,8 @@ export type ClickStoreData = {
 };
 
 type LegacyClickStoreData = {
-  cardClicks?: Record<string, LegacyPersistedCard>;
+  cardClicks?: Record<string, unknown>;
 };
-
-type LegacyPersistedCard = Partial<LegacyCardState> | number[];
 
 type LegacyCardState = {
   clicks: number[];
@@ -109,6 +107,29 @@ export class CardClickStore {
     return { likes: sumTimeline(entry.likes), dislikes: sumTimeline(entry.dislikes) };
   }
 
+  getStoredCards(): Card[] {
+    return Object.entries(this.data).map(([id, entry]) => ({
+      id,
+      q: entry.q,
+      a: entry.a,
+      file: entry.file,
+    }));
+  }
+
+  async upsertCards(cards: Card[]): Promise<void> {
+    let changed = false;
+    for (const card of cards) {
+      const entry = this.ensure(card.id);
+      if (entry.q !== card.q || entry.a !== card.a || entry.file !== card.file) {
+        entry.q = card.q;
+        entry.a = card.a;
+        entry.file = card.file;
+        changed = true;
+      }
+    }
+    if (changed) await this.save();
+  }
+
   getDailyActivity(days = 14): DailyActivityPoint[] {
     const safeDays = Math.max(1, Math.min(90, Math.floor(days)));
     const end = startOfDay(Date.now());
@@ -133,20 +154,6 @@ export class CardClickStore {
     }
 
     return Array.from(buckets.values());
-  }
-
-  async syncMetadata(cards: Card[]): Promise<void> {
-    let changed = false;
-    for (const card of cards) {
-      const entry = this.ensure(card.id);
-      if (entry.q !== card.q || entry.a !== card.a || entry.file !== card.file) {
-        entry.q = card.q;
-        entry.a = card.a;
-        entry.file = card.file;
-        changed = true;
-      }
-    }
-    if (changed) await this.save();
   }
 
   private ensure(cardId: string): CardState {
@@ -260,17 +267,18 @@ function normalizeTimeline(timeline: DailyCounter | undefined): DailyCounter {
   return out;
 }
 
-function convertLegacyCard(value: LegacyPersistedCard): CardState {
+function convertLegacyCard(value: unknown): CardState {
   const base = createDefaultState();
   if (Array.isArray(value)) {
     base.clicks = timestampsToTimeline(value);
     return base;
   }
   if (value && typeof value === "object") {
-    if (Array.isArray(value.clicks)) base.clicks = timestampsToTimeline(value.clicks);
-    base.starred = Boolean(value.starred);
-    base.likes = value.likeEvents ? timestampsToTimeline(value.likeEvents) : totalsToTimeline(value.likes);
-    base.dislikes = value.dislikeEvents ? timestampsToTimeline(value.dislikeEvents) : totalsToTimeline(value.dislikes);
+    const legacy = value as Partial<LegacyCardState>;
+    if (Array.isArray(legacy.clicks)) base.clicks = timestampsToTimeline(legacy.clicks);
+    base.starred = Boolean(legacy.starred);
+    base.likes = legacy.likeEvents ? timestampsToTimeline(legacy.likeEvents) : totalsToTimeline(legacy.likes);
+    base.dislikes = legacy.dislikeEvents ? timestampsToTimeline(legacy.dislikeEvents) : totalsToTimeline(legacy.dislikes);
   }
   return base;
 }
