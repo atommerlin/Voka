@@ -3,10 +3,12 @@ import type ReactVokaPlugin from "./main";
 
 export type VokaPluginSettings = {
   includeFolders: string[];
+  clickCooldownMinutes: number;
 };
 
 export const DEFAULT_SETTINGS: VokaPluginSettings = {
   includeFolders: [],
+  clickCooldownMinutes: 2,
 };
 
 export function parseFolderList(input: string): string[] {
@@ -46,6 +48,22 @@ export class VokaSettingTab extends PluginSettingTab {
             await this.plugin.updateIncludeFolders(parseFolderList(value));
           });
         text.inputEl.rows = 6;
+      });
+
+    new Setting(containerEl)
+      .setName("Klick-Cooldown")
+      .setDesc("Minuten, die zwischen zwei Klicks mindestens liegen müssen (0 = kein Limit).")
+      .addText((text) => {
+        text.inputEl.type = "number";
+        text.inputEl.min = "0";
+        text.inputEl.step = "0.5";
+        text
+          .setValue(String(this.plugin.settings.clickCooldownMinutes))
+          .onChange(async (value) => {
+            const parsed = Number(value);
+            const normalized = Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+            await this.plugin.updateClickCooldownMinutes(normalized);
+          });
       });
   }
 }

@@ -82,6 +82,14 @@ export default class ReactVokaPlugin extends Plugin {
     await this.saveData(this.data);
     this.notifySettingsChanged();
   }
+
+  async updateClickCooldownMinutes(clickCooldownMinutes: number) {
+    const normalized = normalizeCooldownMinutes(clickCooldownMinutes);
+    this.settings = { ...this.settings, clickCooldownMinutes: normalized };
+    this.data.settings = this.settings;
+    await this.saveData(this.data);
+    this.notifySettingsChanged();
+  }
 }
 
 type StoredData = {
@@ -108,7 +116,13 @@ function extractSettings(value: unknown): VokaPluginSettings {
   const includeFolders = Array.isArray(maybe.includeFolders)
     ? maybe.includeFolders.filter((item): item is string => typeof item === "string")
     : [];
-  return { includeFolders };
+  const clickCooldownMinutes = normalizeCooldownMinutes(maybe.clickCooldownMinutes);
+  return { includeFolders, clickCooldownMinutes };
+}
+
+function normalizeCooldownMinutes(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return DEFAULT_SETTINGS.clickCooldownMinutes;
+  return Math.max(0, Math.min(60, value));
 }
 
 function cloneDefaults(): StoredData {

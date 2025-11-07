@@ -107,6 +107,16 @@ export default function CardMarkdown({
 
   const reactionsDisabled = !hasAnswer || !showAnswer;
   const breadcrumbSegments = React.useMemo(() => card.file.split("/").filter(Boolean), [card.file]);
+  const handleOpenFile = React.useCallback(() => {
+    app.workspace.openLinkText(card.file, card.file, false);
+  }, [app, card.file]);
+
+  const handleBreadcrumbKeyDown = React.useCallback((event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handleOpenFile();
+    }
+  }, [handleOpenFile]);
 
   return (
     <UiCard className="voka-card space-y-4" onDoubleClick={handleToggleAnswer}>
@@ -114,7 +124,7 @@ export default function CardMarkdown({
         <div className="flex items-start justify-between gap-3">
           <div
             ref={qRef}
-            className="prose prose-sm dark:prose-invert"
+            className="prose prose-base md:prose-lg dark:prose-invert"
             title={hasAnswer ? "Doppelklick zeigt/versteckt die Antwort" : undefined}
           />
           <Button
@@ -156,32 +166,38 @@ export default function CardMarkdown({
           <Button
             type="button"
             variant="outline"
-            size="icon"
+            size="sm"
             onClick={handleLike}
             disabled={reactionsDisabled}
-            className="rounded-full"
+            className="rounded-full px-2 py-1 text-[11px] font-semibold gap-1.5 h-8"
             aria-label="Karte liken"
           >
-            <ArrowUp className="h-4 w-4" />
+            <ArrowUp className="h-3 w-3" />
+            <span>{likeCount}</span>
           </Button>
-          <div className="text-xs text-muted-foreground">{likeCount}</div>
           <Button
             type="button"
             variant="outline"
-            size="icon"
+            size="sm"
             onClick={handleDislike}
             disabled={reactionsDisabled}
-            className="rounded-full"
+            className="rounded-full px-2 py-1 text-[11px] font-semibold gap-1.5 h-8"
             aria-label="Karte disliken"
           >
-            <ArrowDown className="h-4 w-4" />
+            <ArrowDown className="h-3 w-3" />
+            <span>{dislikeCount}</span>
           </Button>
-          <div className="text-xs text-muted-foreground">{dislikeCount}</div>
         </div>
       </CardContent>
 
-      <CardFooter className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <Breadcrumb className="max-w-full">
+      <CardFooter className="mt-auto flex flex-col gap-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <Breadcrumb
+          className="self-center cursor-pointer sm:self-start"
+          role="button"
+          tabIndex={0}
+          onClick={handleOpenFile}
+          onKeyDown={handleBreadcrumbKeyDown}
+        >
           <BreadcrumbList>
             {breadcrumbSegments.map((segment, index) => {
               const isLast = index === breadcrumbSegments.length - 1;
@@ -202,7 +218,7 @@ export default function CardMarkdown({
             })}
           </BreadcrumbList>
         </Breadcrumb>
-        <span>
+        <span className="whitespace-nowrap self-center sm:self-auto">
           {clickCount} Klick{clickCount === 1 ? "" : "s"}
         </span>
       </CardFooter>

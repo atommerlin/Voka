@@ -51,8 +51,12 @@ export class CardClickStore {
     };
   }
 
-  async recordClick(cardId: string, timestamp = Date.now()): Promise<number> {
+  async recordClick(cardId: string, timestamp = Date.now(), cooldownMs = 0): Promise<number> {
     const entry = this.ensure(cardId);
+    if (cooldownMs > 0) {
+      const last = entry.clicks[entry.clicks.length - 1];
+      if (last && timestamp - last < cooldownMs) return entry.clicks.length;
+    }
     entry.clicks.push(timestamp);
     await this.save();
     return entry.clicks.length;

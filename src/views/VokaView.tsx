@@ -99,11 +99,18 @@ function VokaTab({
   const [loading, setLoading] = React.useState(true);
   const [cardMeta, setCardMeta] = React.useState<Record<string, CardMeta>>({});
   const [activeFolder, setActiveFolder] = React.useState<string>(ALL_FOLDERS);
+  const [sortField, setSortField] = React.useState<SortField>("age");
+  const [sortDirection, setSortDirection] = React.useState<SortDirection>("desc");
+  const [showStarredOnly, setShowStarredOnly] = React.useState(false);
 
   const includeFolders = React.useMemo(() => normalizeFolderList(settings.includeFolders), [settings]);
   const folders = React.useMemo(
     () => buildFolderOptions(includeFolders, cards),
     [includeFolders, cards],
+  );
+  const cooldownMs = React.useMemo(
+    () => Math.max(0, (settings.clickCooldownMinutes ?? 0) * 60_000),
+    [settings.clickCooldownMinutes],
   );
 
   React.useEffect(() => {
@@ -137,7 +144,7 @@ function VokaTab({
   }, [app, clickStore, includeFolders, reloadKey]);
 
   const handleReveal = React.useCallback(async (cardId: string) => {
-    const updated = await clickStore.recordClick(cardId);
+    const updated = await clickStore.recordClick(cardId, Date.now(), cooldownMs);
     setCardMeta((prev) => {
       const current = prev[cardId] ?? DEFAULT_META;
       return {
@@ -148,7 +155,7 @@ function VokaTab({
         },
       };
     });
-  }, [clickStore]);
+  }, [clickStore, cooldownMs]);
 
   const handleToggleStar = React.useCallback(async (cardId: string) => {
     const starred = await clickStore.toggleStar(cardId);
@@ -183,54 +190,115 @@ function VokaTab({
   );
 
   const visibleCards = React.useMemo(() => {
-    if (activeFolder === ALL_FOLDERS) return cards;
-    return cards.filter((card) => isInFolder(card.file, activeFolder));
-  }, [cards, activeFolder]);
+    const filtered = cards.filter((card) => {
+      if (activeFolder !== ALL_FOLDERS && !isInFolder(card.file, activeFolder)) return false;
+      if (showStarredOnly && !(cardMeta[card.id]?.starred ?? false)) return false;
+      return true;
+    });
+    const directionFactor = sortDirection === "asc" ? 1 : -1;
+    return filtered.sort((a, b) => {
+      const metaA = cardMeta[a.id] ?? DEFAULT_META;
+      const metaB = cardMeta[b.id] ?? DEFAULT_META;
+      let valueA = 0;
+      let valueB = 0;
+      if (sortField === "clicks") {
+        valueA = metaA.clickCount;
+        valueB = metaB.clickCount;
+      } else {
+        valueA = getTimestampFromId(a.id);
+        valueB = getTimestampFromId(b.id);
+      }
+      if (valueA === valueB) return a.id.localeCompare(b.id);
+      return (valueA - valueB) * directionFactor;
+    });
+  }, [cards, activeFolder, showStarredOnly, cardMeta, sortField, sortDirection]);
 
   if (loading) return <div className="p-6 text-sm text-muted-foreground">Lade Karten…</div>;
 
   return (
-    <div className="space-y-4 p-6 lg:p-10">
-      <div className="text-sm text-muted-foreground">
-        {visibleCards.length} Karten
-      </div>
-      {folders.length > 0 && (
-        <div className="voka-toolbar">
-          <label htmlFor="folder-filter" className="text-xs uppercase tracking-wide">
-            Ordner
-          </label>
-          <select
-            id="folder-filter"
-            value={activeFolder}
-            onChange={(event) => setActiveFolder(event.currentTarget.value)}
-            className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
-          >
-            <option value={ALL_FOLDERS}>Alle</option>
-            {folders.map((folder) => (
-              <option key={folder} value={folder}>
-                {folder}
-              </option>
-            ))}
-          </select>
+    <div className="voka-layout">
+      <div className="voka-stack">
+        <div className="text-sm text-muted-foreground">
+          {visibleCards.length} Karten
         </div>
-      )}
-      <div className="voka-grid">
-        {visibleCards.map(c => (
-          <CardMarkdown
-            key={`${c.id}-${c.file}`}
-            app={app}
-            view={view}
-            card={c}
-            clickCount={cardMeta[c.id]?.clickCount ?? 0}
-            starred={cardMeta[c.id]?.starred ?? false}
-            likeCount={cardMeta[c.id]?.likes ?? 0}
-            dislikeCount={cardMeta[c.id]?.dislikes ?? 0}
-            onReveal={handleReveal}
-            onToggleStar={handleToggleStar}
-            onReact={handleReact}
-          />
-        ))}
-        {visibleCards.length === 0 && <div className="text-sm text-muted-foreground">Keine Karten gefunden.</div>}
+        <div className="voka-toolbar">
+          {folders.length > 0 && (
+            <div className="flex items-center gap-2">
+              <label htmlFor="folder-filter" className="text-xs uppercase tracking-wide">
+                Ordner
+              </label>
+              <select
+                id="folder-filter"
+                value={activeFolder}
+                onChange={(event) => setActiveFolder(event.currentTarget.value)}
+                className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              >
+                <option value={ALL_FOLDERS}>Alle</option>
+                {folders.map((folder) => (
+                  <option key={folder} value={folder}>
+                    {folder}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+          <div className="flex items-center gap-2">
+            <label htmlFor="sort-field" className="text-xs uppercase tracking-wide">
+              Sortieren nach
+            </label>
+            <select
+              id="sort-field"
+              value={sortField}
+              onChange={(event) => setSortField(event.currentTarget.value as SortField)}
+              className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+            >
+              <option value="clicks">Klicks</option>
+              <option value="age">Alter</option>
+            </select>
+          </div>
+          <div className="flex items-center gap-2">
+            <label htmlFor="sort-direction" className="text-xs uppercase tracking-wide">
+              Reihenfolge
+            </label>
+            <select
+              id="sort-direction"
+              value={sortDirection}
+              onChange={(event) => setSortDirection(event.currentTarget.value as SortDirection)}
+              className="rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+            >
+              <option value="desc">Absteigend</option>
+              <option value="asc">Aufsteigend</option>
+            </select>
+          </div>
+          <label htmlFor="star-filter" className="flex items-center gap-2 text-xs uppercase tracking-wide">
+            <input
+              type="checkbox"
+              id="star-filter"
+              checked={showStarredOnly}
+              onChange={(event) => setShowStarredOnly(event.currentTarget.checked)}
+              className="h-4 w-4 rounded border border-input text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+            Nur Favoriten
+          </label>
+        </div>
+        <div className="voka-grid">
+          {visibleCards.map(c => (
+            <CardMarkdown
+              key={`${c.id}-${c.file}`}
+              app={app}
+              view={view}
+              card={c}
+              clickCount={cardMeta[c.id]?.clickCount ?? 0}
+              starred={cardMeta[c.id]?.starred ?? false}
+              likeCount={cardMeta[c.id]?.likes ?? 0}
+              dislikeCount={cardMeta[c.id]?.dislikes ?? 0}
+              onReveal={handleReveal}
+              onToggleStar={handleToggleStar}
+              onReact={handleReact}
+            />
+          ))}
+          {visibleCards.length === 0 && <div className="text-sm text-muted-foreground">Keine Karten gefunden.</div>}
+        </div>
       </div>
     </div>
   );
@@ -242,6 +310,9 @@ type CardMeta = {
   likes: number;
   dislikes: number;
 };
+
+type SortField = "clicks" | "age";
+type SortDirection = "asc" | "desc";
 
 const DEFAULT_META: CardMeta = {
   clickCount: 0,
@@ -305,4 +376,10 @@ function isInFolder(filePath: string, folder: string): boolean {
   if (!folder) return true;
   if (filePath === folder) return true;
   return filePath.startsWith(`${folder}/`);
+}
+
+function getTimestampFromId(cardId: string): number {
+  const parsed = Number.parseInt(cardId, 10);
+  if (Number.isFinite(parsed)) return parsed;
+  return 0;
 }
