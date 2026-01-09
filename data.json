@@ -145,7 +145,8 @@
         "2025-10-24": 33,
         "2025-10-25": 7,
         "2025-11-06": 6,
-        "2025-11-07": 3
+        "2025-11-07": 3,
+        "2025-11-08": 1
       },
       "likes": {
         "2025-11-06": 4,
@@ -154,7 +155,7 @@
       "dislikes": {
         "2025-11-06": 2
       },
-      "lastClickAt": 1762537820289
+      "lastClickAt": 1762556768676
     },
     "2025-10-25-15-33-37-694": {
       "q": "**Definition:** Photosensoren",
@@ -165,7 +166,8 @@
         "2025-10-24": 43,
         "2025-10-25": 1,
         "2025-11-06": 4,
-        "2025-11-07": 9
+        "2025-11-07": 9,
+        "2025-11-08": 1
       },
       "likes": {
         "2025-11-07": 2
@@ -173,7 +175,7 @@
       "dislikes": {
         "2025-11-07": 17
       },
-      "lastClickAt": 1762539827688
+      "lastClickAt": 1762556715675
     },
     "2025-10-25-16-15-40-606": {
       "q": "**Definition:** Lebewesen\n![[Pasted image 20251107190211.png]]",
@@ -184,11 +186,12 @@
         "2025-10-24": 20,
         "2025-10-25": 2,
         "2025-11-06": 4,
-        "2025-11-07": 6
+        "2025-11-07": 7,
+        "2025-11-08": 1
       },
       "likes": {},
       "dislikes": {},
-      "lastClickAt": 1762539613522
+      "lastClickAt": 1762556740728
     },
     "2025-10-25-15-59-08-895": {
       "q": "**Definition:** hallo welt",
@@ -199,11 +202,12 @@
         "2025-10-24": 72,
         "2025-10-25": 8,
         "2025-11-06": 5,
-        "2025-11-07": 3
+        "2025-11-07": 3,
+        "2025-11-08": 1
       },
       "likes": {},
       "dislikes": {},
-      "lastClickAt": 1762539831474
+      "lastClickAt": 1762556928499
     },
     "2025-10-25-16-18-17-326": {
       "q": "**Definition:** Visuelles system",
@@ -214,7 +218,8 @@
         "2025-10-24": 22,
         "2025-10-25": 3,
         "2025-11-06": 3,
-        "2025-11-07": 6
+        "2025-11-07": 7,
+        "2025-11-08": 1
       },
       "likes": {
         "2025-11-07": 4
@@ -222,7 +227,7 @@
       "dislikes": {
         "2025-11-06": 3
       },
-      "lastClickAt": 1762539506194
+      "lastClickAt": 1762556735345
     },
     "2025-10-25-16-52-15-129": {
       "q": "",
@@ -243,20 +248,25 @@
       "file": "Definitionen/machen.md",
       "starred": false,
       "clicks": {
-        "2025-11-07": 1
+        "2025-11-07": 2,
+        "2025-11-08": 1
       },
       "likes": {},
       "dislikes": {},
-      "lastClickAt": 1762539835207
+      "lastClickAt": 1762556951047
     },
     "2025-10-25-16-56-42-549": {
       "q": "**Definition:** tuple",
       "a": "Der Begriff Tupel ist in der Informatik mehrfach besetzt und dient der Bezeichnung verschiedenartiger Konzepte.",
       "file": "Definitionen/tuple.md",
       "starred": false,
-      "clicks": {},
+      "clicks": {
+        "2025-11-07": 1,
+        "2025-11-08": 2
+      },
       "likes": {},
-      "dislikes": {}
+      "dislikes": {},
+      "lastClickAt": 1762556957712
     },
     "2025-11-07-15-24-38-810": {
       "q": "**Definition:** Zusammenfassung",
@@ -296,6 +306,1023 @@
       "likes": {},
       "dislikes": {},
       "lastClickAt": 1762539775173
+    },
+    "2025-11-03-15-50-53-419": {
+      "q": "**Definition:** iCub",
+      "a": "iCub is a one meter tall open source robotics humanoid robot testbed for research into human cognition and artificial intelligence.",
+      "file": "HIWI/Definitionen/iCub.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-03-15-51-40-953": {
+      "q": "**Definition:** SimCLR",
+      "a": "",
+      "file": "HIWI/Definitionen/SimCLR.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-09-14-07-46-884": {
+      "q": "sind die wechsel der wahrnehmungen intentionale? bei der *Auditive Multistabilität [[AWK/PDF/9.pdf#page=12&selection=16,0,16,24|12]]*",
+      "a": "Nein:\n*„alle“ Parameterkombinationen führen bei genügend langer Exposition zu Wahrnehmungswechseln – Wahrnehmungswechsel finden auch gegen die „Intention“ statt [[AWK/PDF/9.pdf#page=12&selection=33,0,46,27|12]]*",
+      "file": "AWK/VL/v 9.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-09-14-10-57-121": {
+      "q": "wofür ist das Phänomen der *Auditive Multistabilität: [[AWK/PDF/9.pdf#page=13&selection=16,0,16,25|13]]*  bei der wahrnehmung wichtig?",
+      "a": "*zugrundeliegende perzeptuelle Funktion: „Explorationsverhalten“ / „Hypothesentesten“ des Gehirns (hier: des auditiven Systems) [[AWK/PDF/9.pdf#page=13&selection=30,0,32,62|13]]*",
+      "file": "AWK/VL/v 9.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-09-14-12-15-219": {
+      "q": "was ist der unterschied zwischen multistabil bistabil und ambig?",
+      "a": "*multistabil“ ist nicht dasselbe wie “ambig”! • ambig = mindestens 2 verschiedene perzeptuelle Interpretationen desselben Inputs • multistabil = diese perzeptuellen Interpretationen wechseln sich ab (die Wahrnehmung „entscheidet“ sich nicht dauerhaft für eine Alternative) • ambige Reize können, müssen aber nicht zu Multistabilität führen [[AWK/PDF/9.pdf#page=13&selection=50,1,71,65|13]]*",
+      "file": "AWK/VL/v 9.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-09-15-12-37-579": {
+      "q": "*Worin besteht der Unterschied zwischen Ambiguität und Multistabilität? [[AWK/PDF/9.pdf#page=41&selection=20,0,22,16|41]]* #klausurfrage",
+      "a": "Ambiguität: mehrdeutig. entweder es wächselt, oder es wächselt nicht\n\nMultistabilität: wenn es innerhalb einer person hin und herwechselt.",
+      "file": "AWK/VL/v 9.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-09-15-13-54-462": {
+      "q": "*Es gibt Forschende, die an der Existenz perzeptueller Multistabilität zweifeln. Welches Argument bringen sie dabei in der Regel vor? Schlagen Sie ein Experiment vor, mit dem man versuchen kann, dieses Argument einem fairen Test zu unterziehen. Welcher Ausgang würde das Argument bestätigen, welcher Ausgang würde es entkräften? [[AWK/PDF/9.pdf#page=41&selection=26,0,40,11|41]]* \n#klausurfrage",
+      "a": "",
+      "file": "AWK/VL/v 9.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-09-15-14-07-129": {
+      "q": "*Welcher Nutzen wird der Multistabilität für die auditive Wahrnehmung zugeschrieben? [[AWK/PDF/9.pdf#page=41&selection=44,0,46,26|41]]* \n#klausurfrage",
+      "a": "",
+      "file": "AWK/VL/v 9.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-02-13-57-00-880": {
+      "q": "was ist der *Bezugspunkt für Fehlalarme [[AWK/PDF/8.pdf#page=6&selection=32,0,32,26|6]]* ?",
+      "a": "*Anzahl zielreizfreier Intervalle in der Sequenz, die ebenso lang sind wie das Antwortzeitfenster [[AWK/PDF/8.pdf#page=6&selection=32,28,34,60|6]]*",
+      "file": "AWK/VL/v 8.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-02-13-59-35-687": {
+      "q": "*Führt zufälliges Antworten zu d‘=0? [[AWK/PDF/8.pdf#page=8&selection=20,24,20,59|8]]*",
+      "a": "*Bei 0 target-bezogenen Antworten (d.h. reinem Raten) ist d’=0 unabhängig von der Anzahl zufälliger Antworten [[AWK/PDF/8.pdf#page=8&selection=39,0,45,46|8]]*",
+      "file": "AWK/VL/v 8.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-02-14-04-57-989": {
+      "q": "*Reliabilität: Ist d‘ unabhängig vom gewählten Antwortfenster? [[AWK/PDF/8.pdf#page=9&selection=20,0,20,61|9]]*",
+      "a": "*– Hitrate ist massiv vom Antwortfenster abhängig – d‘ ist innerhalb plausibler Randbedingungen relativ unabhängig [[AWK/PDF/8.pdf#page=9&selection=22,0,36,10|9]]*",
+      "file": "AWK/VL/v 8.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-02-14-31-59-631": {
+      "q": "*wenn der Deviant nicht detektiert wird und MMN nicht ausgelöst wird, wurden die Streams integriert? [[AWK/PDF/8.pdf#page=20&selection=36,0,40,30|20]]*",
+      "a": "Nein, dazu gibts die folgenden überlegungen:\n\n*Keine vorschnellen Schlussfolgerungen! • Nullbefund à Interpretation problematisch • statistische Power, Signal-Rausch-Verhältnis • Existenz weiterer Perzepte neben Segregation und Integration (Multistabilität) • indirekte Messung – Alternativerklärungen! (z.B. Defizite in der Intensitätskodierung, insbes. im Zwischensubjektvergleich) [[AWK/PDF/8.pdf#page=20&selection=42,0,78,59|20]]*",
+      "file": "AWK/VL/v 8.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-02-14-39-17-469": {
+      "q": "was bedeutet *Doppeldissoziation [[AWK/PDF/8.pdf#page=23&selection=62,2,62,20|23]]* ?",
+      "a": "bsp von bendixen: ein test, ob man farben warnehmen kann: ein bild, auf dem nur menschen die fraben sehen können eine zahl sehen. und ein bild, bei dem nur farbFEHLsichtige menschen eine zahl sehen können.",
+      "file": "AWK/VL/v 8.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-02-14-59-02-101": {
+      "q": "#klausurfrage \n*Sie haben ein akustisches Warnsystem für eine Werkhalle entwickelt: die Nutzenden tragen Schallschutzkopfhörer und werden mit links- oder rechtsseitigen Sinustönen gewarnt, wenn sich Produktionsroboter von links oder rechts nähern. Ihre Kollegin ist besorgt, dass die Nutzenden den Tönen die Information nicht korrekt entnehmen kann, wenn sich gleichzeitig zwei Roboter nähern, einer von links und einer von rechts. Wie können Sie dank Ihres Wissens über auditive Szenenanalyse die Warntöne anpassen, um diese Sorge zu entkräften? [[AWK/PDF/8.pdf#page=31&selection=20,0,41,48|31]]*",
+      "a": "seitliche entkoppelung\ntonhöhe sollte sich deutlich unterscheiden.\nmissmatch (Harmonien vermeiden), das die töne nicht mit obertönen verwechselt werden können. \n\naus dem seminar:\nähnlichkeit der warntöne reduzieren zb sinustöne deutlich unterschiedlicher frequenzen verwenden.\n\nsinustöne statt komplexe töne verwenden.",
+      "file": "AWK/VL/v 8.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-13-48-40-254": {
+      "q": "Welche 2 *Hörbeeinträchtigungen [[AWK/PDF/6.pdf#page=2&selection=20,0,20,21|2]]*  gibts?",
+      "a": "sensorineuraler Hörverlust \nversteckter Hörverlust",
+      "file": "AWK/VL/v 6.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-13-51-36-788": {
+      "q": "*Lässt sich Tinnitus vollständig durch nachlassendes Hörvermögen erklären? Begründen Sie Ihre Antwort. [[AWK/PDF/6.pdf#page=3&selection=20,0,22,49|3]]* #klausurfrage",
+      "a": "nur knapp über die hälfte der vpn haben einen Tinitus entwickelt in der studie der letzten Folie. daraus kann man schlussfolgern, das es auch viele gibt die keinen Tinitus trotz schlechtem hörvvermögen haben.\n\nDas ausmaß von Stress hat einen einfluss auf die stärke des Tinitus bei manchen VPn",
+      "file": "AWK/VL/v 6.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-13-59-05-888": {
+      "q": "Was ist wichtig für die einordnung einer guten studie? *Meta-Analyse [[AWK/PDF/6.pdf#page=4&selection=34,17,36,7|4]]*",
+      "a": "messgüte\nanzahl der vpn\n#klausurrelevant",
+      "file": "AWK/VL/v 6.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-14-00-44-853": {
+      "q": "Wie interpretiert man den *Funnel Plot [[AWK/PDF/6.pdf#page=4&selection=70,0,72,4|4]]*?\n![[Data/anhaenge/6.webp]]\n[[AWK/PDF/6.pdf#page=4&rect=112,49,514,231]]",
+      "a": "",
+      "file": "AWK/VL/v 6.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-14-17-14-069": {
+      "q": "in wiefern unterscheidet sich das Hörsystem von anderen Wahrnehmungen wie dem Visuellen?",
+      "a": "*A) auditiver Input ist permanent veränderlich [[AWK/PDF/6.pdf#page=8&selection=20,0,20,45|8]]* \n\n*B) das auditive System hat kaum eigene Input-Regulation [[AWK/PDF/6.pdf#page=8&selection=42,0,46,10|8]]* (zb Auge macht man zu, wenns zu hell wird)\n*C) das Hörsystem kann den gesamten 3D-Raum abdecken [[AWK/PDF/6.pdf#page=10&selection=20,0,22,13|10]]* \n*D) es gibt im Hörsystem keine primäre Enkodierung der Ortsinformation [[AWK/PDF/6.pdf#page=10&selection=64,0,66,15|10]]* \n*E) „auditive Ereignisse sind transparent“: simultane auditive Ereignisse überlagern sich [[AWK/PDF/6.pdf#page=10&selection=30,0,32,35|10]]*",
+      "file": "AWK/VL/v 6.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-14-19-49-825": {
+      "q": "Welche möglichkeiten der *Input-Regulation [[AWK/PDF/6.pdf#page=9&selection=22,36,24,10|9]]* gibts beim Hören?",
+      "a": "*Ohren zuhalten [[AWK/PDF/6.pdf#page=9&selection=34,0,34,14|9]]* \n*Schwingungsdämpfung durch Kontraktion der Mittelohrmuskeln [[AWK/PDF/6.pdf#page=9&selection=46,0,50,16|9]]* \n*Ohren spitzen [[AWK/PDF/6.pdf#page=9&selection=68,0,68,13|9]]* \n*Selektive Aufmerksamkeit [[AWK/PDF/6.pdf#page=9&selection=64,0,66,14|9]]*",
+      "file": "AWK/VL/v 6.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-14-42-54-802": {
+      "q": "Welche 5 Gestaltprinzipien wurden genannt?",
+      "a": "*Nähe [[AWK/PDF/6.pdf#page=21&selection=18,0,18,4|21]]* \n*Ähnlichkeit [[AWK/PDF/6.pdf#page=21&selection=20,0,20,11|21]]* \n*Kontinuität [[AWK/PDF/6.pdf#page=21&selection=24,1,24,12|21]]* \n*gute Gestalt [[AWK/PDF/6.pdf#page=21&selection=33,0,33,12|21]]* \n*gemeinsames Schicksal [[AWK/PDF/6.pdf#page=21&selection=35,0,35,21|21]]* \n\n![[Data/anhaenge/6 1.webp]]\n[[AWK/PDF/6.pdf#page=21&rect=50,116,810,497]]",
+      "file": "AWK/VL/v 6.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-14-49-47-960": {
+      "q": "Erkläre den unterschied zwischen *Instantane (Un)ähnlichkeit [[AWK/PDF/6.pdf#page=22&selection=20,0,25,11|22]]* und *(Un)ähnlichkeit über die Zeit [[AWK/PDF/6.pdf#page=22&selection=47,0,52,13|22]]*",
+      "a": "*Auditive Gestaltprinzipien: Ähnlichkeit [[AWK/PDF/6.pdf#page=23&selection=16,0,16,39|23]]* \nauf der Folie wird erklärt, das frequenzen die nahe aneinander liegen als zusammenliegendes 'gallopieren' wargenommen. das bild rechts wird als zwei unterschiedliche dinge wargenommen. Wo das auch zu hören ist, ist bei geigenspieler:innen, die 2 melodien zu spielen scheinen, weil sie zwei melodien in unterschiedlichen frequenzbereichen spielen.",
+      "file": "AWK/VL/v 6.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-14-57-33-489": {
+      "q": "Welche Auditiven Gestaltprinzipien wurden in der vl genannt?",
+      "a": "#todo",
+      "file": "AWK/VL/v 6.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-14-09-19-378": {
+      "q": "Warum zeit sich der versteckte hörverlust nicht im Audiogram?",
+      "a": "Im Audiogrammen werden hörschwellen gemessen, also die, (synapsen?) die erst ab einer hohen schwelle überhaupt erst aktiv werden (High SR und Medium SR). Der zustand der Low SR sind schwer messbar (noch mal nachgucken). Die Low SR sind wichtig für das hörverständniss. Dadurch kann es passieren, menschen andere gut hören, aber nicht verstehen können.\n![[Data/anhaenge/5 2.webp]]\n[[AWK/PDF/5.pdf#page=7&rect=50,65,794,499]]",
+      "file": "AWK/VL/v 5.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-14-55-20-147": {
+      "q": "*Bei Personen, deren Sprachverständnis sich mit einem Hörgerät kaum verbessert, war man lange Zeit auf der Suche nach kognitiven Veränderungen. Wie ist dieser Ansatz aus heutiger Sicht einzuordnen? [[AWK/PDF/5.pdf#page=20&selection=20,0,26,38|20]]*",
+      "a": "Die kaputten synapsen bei den SR\nbzw der versteckte hörverlust",
+      "file": "AWK/VL/v 5.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-14-55-35-178": {
+      "q": "*Warum sieht man den sogenannten „versteckten“ Hörverlust nicht im Audiogramm? [[AWK/PDF/5.pdf#page=20&selection=30,0,32,31|20]]*",
+      "a": "überschwellig",
+      "file": "AWK/VL/v 5.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-14-55-42-060": {
+      "q": "*Eine Vision moderner Hörhilfen sieht so aus, dass die Intention des Hörers aus dessen EEG ausgelesen werden soll. Wie soll das funktionieren? Welche Möglichkeiten und Grenzen einer solchen intelligenten Hörhilfe sehen Sie? [[AWK/PDF/5.pdf#page=20&selection=36,0,44,5|20]]*",
+      "a": "",
+      "file": "AWK/VL/v 5.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-14-58-30-804": {
+      "q": "Was ist der unterschied zwischen einem *subjektiver Tinnitus [[AWK/PDF/5.pdf#page=21&selection=42,0,42,20|21]]* und einem *objektiver Tinnitus  [[AWK/PDF/5.pdf#page=21&selection=46,0,46,20|21]]* ?",
+      "a": "",
+      "file": "AWK/VL/v 5.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-14-59-49-104": {
+      "q": "Womit geht ein Tinitus häufig einher?",
+      "a": "*in vielen Fällen mit Hörverlust verbunden [[AWK/PDF/5.pdf#page=21&selection=59,0,59,41|21]]*",
+      "file": "AWK/VL/v 5.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-15-16-35-737": {
+      "q": "Was wurde beim *TMNMT [[AWK/PDF/5.pdf#page=25&selection=30,1,30,6|25]]*",
+      "a": "",
+      "file": "AWK/VL/v 5.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-15-12-02-444": {
+      "q": "Was sind behandlungsmöglichketien beim Tinitus?",
+      "a": "1. Hörgeräte tragen\n2. *tailor-made notched music training (TMNMT) [[AWK/PDF/5.pdf#page=24&selection=50,0,60,6|24]]*",
+      "file": "AWK/VL/v 5.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-04-13-50-55-459": {
+      "q": "*Warum klingt ein Klavierton wie ein Orgelton, wenn man ihn rückwärts abspielt? [[AWK/PDF/4.pdf#page=3&selection=20,0,22,23|3]]* #klausurfrage",
+      "a": "",
+      "file": "AWK/VL/v 4.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-04-13-51-13-505": {
+      "q": "*Sie lesen im Methodenteil eines Papers, Töne seien mit [[AWK/PDF/4.pdf#page=3&selection=26,0,26,54|3]]* *einem Pegel von –5 dB SPL präsentiert worden. Erörtern Sie, ob es sich hierbei um einen Fehler handeln könnte [[AWK/PDF/4.pdf#page=3&selection=36,0,45,27|3]]* #klausurfrage",
+      "a": "kein fehler. es kann unter den nullpunk fallen. Der nullpunkt ist festgelegt worden. es ist kein physikalisches minimum, wie bei 0 grad celsius. [[Schalldruckpegel|SPL]]",
+      "file": "AWK/VL/v 4.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-04-13-52-18-057": {
+      "q": "*Erläutern Sie die zentralen Elemente dieser Abbildung [[AWK/PDF/4.pdf#page=3&selection=30,0,32,25|3]]* #klausurfrage \n![[Data/anhaenge/20251104_AWK04.webp]][[AWK/PDF/4.pdf#page=3&rect=473,45,784,351]]",
+      "a": "Die rote line beschreiben. was ist bei 1000, 2000, 4000hz. irgendwas ist da nicht ganz korrekt und eher historisch. \nDie hörschwelle sollte ca bei 0 db hl sein(?) was ist mit dem 4khz dip? irgendwie gibt es da vielleicht die niedrigste hörschwelle aber die erklärung ist noch nicht ganz sicher in der wissenschaft.",
+      "file": "AWK/VL/v 4.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-04-14-00-41-377": {
+      "q": "*Sie sehen hier beispielhaft das Audiogramm einer normalhörenden Person (links) und einer Person mit typischer sensorineuraler Hörschädigung (rechts). Welche charakteristischen Veränderungen sehen Sie im rechten gegenüber dem linken Audiogramm? (3P) [[AWK/PDF/4.pdf#page=4&selection=20,0,32,1|4]]* #klausurfrage \n![[Data/anhaenge/20251104_AWK04 1.webp]]\n\n[[AWK/PDF/4.pdf#page=4&rect=77,105,706,375]]",
+      "a": "",
+      "file": "AWK/VL/v 4.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-04-14-01-11-453": {
+      "q": "*Welchen - leider sehr verbreiteten - Fehler weist die Einheitenbeschriftung der Y-Achse der abgebildeten Diagramme auf? (1P) [[AWK/PDF/4.pdf#page=4&selection=36,0,51,2|4]]*  #klausurfrage \n![[Data/anhaenge/20251104_AWK04 1.webp]]\n[[AWK/PDF/4.pdf#page=4&rect=77,105,706,375]]",
+      "a": "es wird nicht spezifiziert welche skala es ist.",
+      "file": "AWK/VL/v 4.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-04-14-12-19-576": {
+      "q": "500Hz in schwingungen pro ms(?)",
+      "a": "erg 2(was? noch mal nachgucken)",
+      "file": "AWK/VL/v 4.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-04-15-04-58-400": {
+      "q": "Erkläre den *Matrixtest [[AWK/PDF/4.pdf#page=16&selection=24,0,24,10|16]]*",
+      "a": "",
+      "file": "AWK/VL/v 4.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-04-15-10-28-094": {
+      "q": "Welche Tests wurden in der Vorlesung vorgestellt?",
+      "a": "",
+      "file": "AWK/VL/v 4.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-15-05-47-602": {
+      "q": "Was bedeutet der Referenzwert von 0 dB SPL physikalisch?",
+      "a": "Er definiert einen Bezugsschalldruck von 20 µPa, ohne eine Hörschwelle festzulegen.\n*[[AWK/PDF/3.pdf#page=18&selection=16,12,16,27|18]]*",
+      "file": "AWK/VL/v 3.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-15-05-50-667": {
+      "q": "Warum liegt 0 dB SPL nicht gleich der menschlichen Hörschwelle?",
+      "a": "Weil die tatsächliche Hörschwelle frequenzabhängig ist und 20 µPa nicht bei allen – selbst nicht bei 1 kHz – der Schwelle entspricht.\n*[[AWK/PDF/3.pdf#page=18&selection=16,12,16,27|18]]*",
+      "file": "AWK/VL/v 3.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-15-05-54-601": {
+      "q": "Warum kann derselbe Schalldruckpegel unterschiedlich laut wahrgenommen werden?",
+      "a": "Das Lautstärkeempfinden hängt von der Frequenz ab.\n*[[AWK/PDF/3.pdf#page=18&selection=16,12,16,27|18]]*",
+      "file": "AWK/VL/v 3.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-15-05-57-749": {
+      "q": "Warum können negative dB-SPL-Werte auftreten?",
+      "a": "Weil Schalldrucke existieren können, die kleiner sind als der Bezugsschalldruck von 20 µPa.\n\n*[[AWK/PDF/3.pdf#page=18&selection=16,12,16,27|18]]*",
+      "file": "AWK/VL/v 3.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-15-06-02-484": {
+      "q": "Welches Missverständnis entsteht durch die Annahme, 0 dB SPL sei ein physikalisches Minimum?",
+      "a": "Es suggeriert fälschlich eine Untergrenze, obwohl der Schalldruck beliebig unter 20 µPa liegen kann.\n\n*[[AWK/PDF/3.pdf#page=18&selection=16,12,16,27|18]]*",
+      "file": "AWK/VL/v 3.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-15-25-42-403": {
+      "q": "Was ist auf der Abbildung zu sehen? (6x)\n![[Data/anhaenge/3.webp]]\n[[AWK/PDF/3.pdf#page=21&rect=290,54,658,417]]",
+      "a": "![3 Seite 21 Gesamtseite](AWK_PDF_3_page21.jpg)",
+      "file": "AWK/VL/v 3.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-18-01-04-112": {
+      "q": "Gibt es beim Hören ein äquivalent zur Retinotopen karte beim sehen?",
+      "a": "Nein!\n*beim Hören hingegen kein direkter neuronaler Kode für Ortsinformation! [[AWK/PDF/2.pdf#page=4&selection=43,0,49,20|4]]*",
+      "file": "AWK/VL/v 2.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-18-05-39-448": {
+      "q": "Beschreibe die Hörbahn von der Cochlea zum auditiven Cortex.\n![[Data/anhaenge/2.webp]]\n[[AWK/PDF/2.pdf#page=5&rect=65,95,783,452]]",
+      "a": "Die Abbildung zeigt die Hörbahn vom Außenohr bis zum auditorischen Cortex. Schallwellen gelangen über den Gehörgang in die Cochlea, wo sie in neuronale Signale umgewandelt werden. Diese Signale laufen über den Nervus vestibulocochlearis zu den ventralen und dorsalen Cochleariskernen. Von dort verlaufen aufsteigende Bahnen über die obere Olive, den lateralen Lemniscus und den Colliculus inferior zum medialen Geniculatum des Thalamus. Abschließend projizieren die Fasern in die auditorischen Rindenfelder des Temporallappens. Farbcodierte Linien markieren die jeweiligen Zwischenstationen entlang des Hirnstamms und Zwischenhirns.",
+      "file": "AWK/VL/v 2.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-18-25-08-795": {
+      "q": "Ermöglichen *auditory brainstem responses ([[ABR]]) [[AWK/PDF/2.pdf#page=9&selection=30,0,36,5|9]]*  Rückschlüsse darauf, wie viel Zeit das Gehirn vom Eintreffen eines akustischen Reizes bis zur ersten messbaren neuronalen Aktivität braucht?",
+      "a": "Ja. auditory brainstem responses messen die zeitliche Abfolge der frühen neuronalen Verarbeitung (ca. 1–10 ms nach Reizbeginn) und erlauben Rückschlüsse auf die Funktion der Hörbahn.",
+      "file": "AWK/VL/v 2.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-21-17-53-676": {
+      "q": "*Welcher Höreindruck entsteht, wenn man viele Sinustöne unterschiedlichster Frequenzen übereinanderlagert? [[AWK/PDF/2.pdf#page=40&selection=20,0,25,1|40]]*",
+      "a": "",
+      "file": "AWK/VL/v 2.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-21-17-54-008": {
+      "q": "*Was versteht man unter dem Missing-fundamentalEffekt? Beschreiben Sie beispielhaft eine Anwendung, in der dieser Effekt ausgenutzt wird. [[AWK/PDF/2.pdf#page=40&selection=29,0,38,34|40]]*",
+      "a": "",
+      "file": "AWK/VL/v 2.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-21-17-54-600": {
+      "q": "*Was bedeutet Tonotopie? Findet man vergleichbare Prinzipien auch in anderen Sinnessystemen? [[AWK/PDF/2.pdf#page=40&selection=42,0,47,42|40]]*",
+      "a": "",
+      "file": "AWK/VL/v 2.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-21-17-55-110": {
+      "q": "*Kann eine Person, die auf einem Ohr vollständig ertaubt ist, noch räumlich hören? Begründen Sie Ihre Antwort. [[AWK/PDF/2.pdf#page=40&selection=51,0,53,54|40]]*",
+      "a": "",
+      "file": "AWK/VL/v 2.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-16-26-10-012": {
+      "q": "*Für welche 3 angewandten Themen ist die Hörforschung von Bedeutung? [[AWK/PDF/1.pdf#page=4&selection=20,0,22,14|4]]*",
+      "a": "1. *Lärm (Lärmschutz, Auswirkungen von Lärm auf Kognition [[AWK/PDF/1.pdf#page=4&selection=26,0,26,53|4]]* \n2. *Warn- und Alarmsignalgestaltung [[AWK/PDF/1.pdf#page=4&selection=34,0,37,25|4]]* \n3. *Medizintechnik (Hörgerät, Cochlea-Implantat; sensorische vs. kognitive Höreinbußen) [[AWK/PDF/1.pdf#page=4&selection=55,0,59,22|4]]*",
+      "file": "AWK/VL/v 1.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-16-31-41-590": {
+      "q": "Werden Tiefe Frequenzen am Anfang (Basis), oder ende (Apex) der Cochlea aufgenommen?",
+      "a": "Am Ende, wo die Basilarmembran () Weich ist und gut mitschwingt.\n![[Data/anhaenge/1.webp]]\n\n[[AWK/PDF/1.pdf#page=7&rect=386,86,781,373]]",
+      "file": "AWK/VL/v 1.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-17-07-26-324": {
+      "q": "Durch welche 3 Mechanismen entsteht *Frequenzselektivität [[AWK/PDF/1.pdf#page=10&selection=36,0,36,20|10]]* ?",
+      "a": "1. *mechanische Eigenschaften der Basilarmembran [[AWK/PDF/1.pdf#page=10&selection=42,0,46,14|10]]* \n2. *Zusammensetzung der Flüssigkeit [[AWK/PDF/1.pdf#page=10&selection=60,0,62,11|10]]* in den Basilarmembran\n3. *laterale Hemmung [[AWK/PDF/1.pdf#page=10&selection=73,19,75,7|10]]*",
+      "file": "AWK/VL/v 1.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-17-26-55-579": {
+      "q": "Was ist der Unterschied zwischen einer gewichteten und einer ungewichteten Mischung?",
+      "a": "Bei einer ungewichteten Mischung werden mehrere Obertöne einer Grundfrequenz mit gleicher Amplitude übereinandergelegt. Dadurch entsteht ein eher unnatürlicher Klang.  \nBei einer gewichteten Mischung nehmen die Amplituden der Harmonischen mit steigender Frequenz ab. Dies führt zu einem natürlicheren und harmonischeren Klangbild.\n\n![[Data/anhaenge/1 1.webp]]\n\n[[AWK/PDF/1.pdf#page=16&rect=499,67,793,226]]",
+      "file": "AWK/VL/v 1.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-03-11-44-59-200": {
+      "q": "*Welche Charakteristika des akustischen Inputs nutzen wir, um das Schallgemisch perzeptuell zu organisieren und in einzelne Schallquellen zu gruppieren? a) Welche sind der simultanen Gruppierung zuzuordnen? b) Welche sind der sequentiellen Gruppierung zuzuordnen? [[AWK/Seminar/PDF/7.pdf#page=5&selection=16,0,22,56|5]]*",
+      "a": "",
+      "file": "AWK/Seminar/s 7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-03-11-45-10-964": {
+      "q": "*Welche Charakteristika begünstigen dabei die Segregation? Welche die Integration? Welche Messverfahren haben Sie kennengelernt: a) zur Untersuchung von simultaner/instantaner Gruppierung? b) zur Untersuchung von sequentieller Gruppierung? [[AWK/Seminar/PDF/7.pdf#page=5&selection=24,0,36,27|5]]*",
+      "a": "",
+      "file": "AWK/Seminar/s 7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-03-11-55-54-699": {
+      "q": "Was ist der unterschied zwischen integration und segregation bei der *[[Auditive Szenenanalyse]] (ASA) [[AWK/Seminar/PDF/7.pdf#page=2&selection=4,0,4,28|2]]* ? \n(eselsbrücke)",
+      "a": "integration = Galopp rythmus vom Pferd",
+      "file": "AWK/Seminar/s 7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-03-12-03-50-034": {
+      "q": "Was beeinflusst (2x), ob wir bei der *Auditive Szenenanalyse [[AWK/Seminar/PDF/7.pdf#page=3&selection=2,14,2,36|3]]*, ob wir die schallanteile segregieren oder integrieren?",
+      "a": "*Frequenzabstand [[AWK/Seminar/PDF/7.pdf#page=6&selection=2,15,2,30|6]]*  und Zeitabstand\n\n*Aufmerksamkeit [[AWK/Seminar/PDF/7.pdf#page=18&selection=14,0,14,14|18]]*  (?)",
+      "file": "AWK/Seminar/s 7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-03-12-06-28-762": {
+      "q": "Was sind mögliche *neuronale Grundlage [[AWK/Seminar/PDF/7.pdf#page=10&selection=2,9,2,28|10]]* für die Auditive szenenanalyse? (also gallop vs 2 streams)",
+      "a": "Jeh nachdem wie örtlich fern sich die neuronen gehirn sind, werden sie als galopp oder stream wargenommen.\n\n*Theorie getrennter neuronaler Populationen (populationseparation theory; [[AWK/Seminar/PDF/7.pdf#page=13&selection=4,0,6,18|13]]* \n\n![[Data/anhaenge/7 1.webp]]\n[[AWK/Seminar/PDF/7.pdf#page=12&rect=143,47,653,383]]\n\nEs gibt allerdings auch kritik: *Theorie zeitlicher Kohärenz (temporal coherence theory; [[AWK/Seminar/PDF/7.pdf#page=15&selection=4,0,4,55|15]]*",
+      "file": "AWK/Seminar/s 7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-12-11-45-54-346": {
+      "q": "Welche zwei möglichkeiten zur Datenreduktion wurden genannt?",
+      "a": "*[[Downsampling]] [[AWK/Seminar/PDF/5.pdf#page=13&selection=4,26,4,38|13]]* \n*[[Quantisierung]] [[AWK/Seminar/PDF/5.pdf#page=13&selection=30,1,30,14|13]]*",
+      "file": "AWK/Seminar/s 5.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-12-12-20-34-883": {
+      "q": "*Um welchen Faktor werden Audiodaten komprimiert, wenn man eine Stereo-Tonaufnahme in Standard-CD-Qualität (44,1 kHz Abtastrate, 16 Bit pro Sample, 2 Kanäle) in mp3-Format mit einer Bitrate von 128 kbit/s umwandelt? [[AWK/Seminar/PDF/5.pdf#page=48&selection=4,0,11,1|48]]*",
+      "a": "$44100*16*2=1411200$\nErgebnis:\n$=11$",
+      "file": "AWK/Seminar/s 5.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-13-51-33-783": {
+      "q": "*Was versteht man im Zusammenhang mit der auditiven Szenenanalyse unter einem inversen Problem? [[AWK/PDF/7.pdf#page=2&selection=20,0,22,43|2]]* #klausurfrage",
+      "a": "invertieren. kenne die mischung will die ursprungsquellen haben.",
+      "file": "AWK/MDS/7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-13-52-06-833": {
+      "q": "*Nennen Sie ein Beispiel für ein visuelles Gestaltgesetz und erläutern Sie dessen auditives Pendant. [[AWK/PDF/7.pdf#page=2&selection=26,0,28,43|2]]* #klausurfrage",
+      "a": "auditiv ist es wie eine zeitliche nähe. man kan visuell wie räumlich die nähe (?)",
+      "file": "AWK/MDS/7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-13-52-27-857": {
+      "q": "*Was versteht man unter der auditiven Kontinuitätsillusion und unter welchen Bedingungen tritt sie auf? [[AWK/PDF/7.pdf#page=2&selection=32,0,34,44|2]]* #klausurfrage",
+      "a": "nicht kontinuierliches sinus signal.\nwenn ein rauschen ein signal überdeckt kann man das besser verstehen, als wenn die lücke komplett mit stille gefüllt ist.",
+      "file": "AWK/MDS/7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-14-00-06-360": {
+      "q": "Was bedeutet bei dem *Auditive Gestaltprinzipien: Kontinuität [[AWK/PDF/7.pdf#page=5&selection=16,0,16,39|5]]* *Restauration [[AWK/PDF/7.pdf#page=5&selection=24,0,24,12|5]]* ?",
+      "a": "*fehlende Information wird nachträglich ergänzt – nach der Wahrnehmung der Lücke (bzw. des Rauschens) [[AWK/PDF/7.pdf#page=5&selection=28,0,38,30|5]]*",
+      "file": "AWK/MDS/7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-14-00-43-459": {
+      "q": "Was bedeutet bei dem *Auditive Gestaltprinzipien: Kontinuität [[AWK/PDF/7.pdf#page=5&selection=16,0,16,39|5]]* *Extrapolation [[AWK/PDF/7.pdf#page=5&selection=42,0,42,13|5]]*",
+      "a": "* *permanente Vorhersagen zukünftiger Info auf der Basis vorheriger Info*\n* *fehlende Information während der Lücke (bzw. des Rauschens) wird durch die Vorhersage automatisch gefüllt, noch bevor das Fehlen überhaupt bemerkt wird [[AWK/PDF/7.pdf#page=5&selection=44,1,54,22|5]]* \n* *in den letzten Jahren zunehmend Evidenz für extrapolative (=prädiktive) Prozesse  [[AWK/PDF/7.pdf#page=5&selection=70,0,75,1|5]]*",
+      "file": "AWK/MDS/7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-14-15-24-017": {
+      "q": "Was versteht man bei den *Auditive Gestaltprinzipien [[AWK/PDF/7.pdf#page=7&selection=16,0,16,26|7]]* unter***instantaner Ähnlichkeit** [[AWK/PDF/7.pdf#page=7&selection=16,28,18,13|7]]* ?",
+      "a": "",
+      "file": "AWK/MDS/7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-14-19-05-618": {
+      "q": "Welche Auditive *Gestaltprinzipien [[AWK/PDF/7.pdf#page=9&selection=16,9,16,26|9]]* wurden in der Vorlesung vorgestellt?",
+      "a": "",
+      "file": "AWK/MDS/7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-14-43-49-706": {
+      "q": "Was ist der unterschied zwischen *subjektiven [[AWK/PDF/7.pdf#page=21&selection=43,0,43,9|21]]* und *objektiven [[AWK/PDF/7.pdf#page=22&selection=27,0,27,8|22]]* Messverfahren der *Auditive Szenenanalyse [[AWK/PDF/7.pdf#page=22&selection=16,0,16,22|22]]* ? #klausurrelevant",
+      "a": "",
+      "file": "AWK/MDS/7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-15-03-09-123": {
+      "q": "Was ist der unterschied zwischen *objektiv-behavioral [[AWK/PDF/7.pdf#page=28&selection=43,0,45,10|28]]* und *objektiv-physiologisch [[AWK/PDF/7.pdf#page=28&selection=47,5,49,13|28]]* ?",
+      "a": "",
+      "file": "AWK/MDS/7.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-20-26-58-357": {
+      "q": "**Definition:** tonotope Karten",
+      "a": "",
+      "file": "AWK/Definitionen/tonotope Karten.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-14-58-10-961": {
+      "q": "**Definition:** object-related negativity",
+      "a": "",
+      "file": "AWK/Definitionen/object-related negativity.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-21-15-25-174": {
+      "q": "**Definition:** missing fundamental effect",
+      "a": "Der _Missing-Fundamental-Effekt_ (auch **Residue Pitch** oder **Periodicity Pitch**) bezeichnet ein psychoakustisches Phänomen, bei dem Menschen eine Grundfrequenz wahrnehmen, obwohl diese physikalisch gar nicht vorhanden ist.\n\nSind im Signal nur 600 Hz, 800 Hz und 1000 Hz enthalten, fehlt die 200-Hz-Grundfrequenz. Trotzdem wird ein Ton mit etwa 200 Hz wahrgenommen.",
+      "file": "AWK/Definitionen/missing fundamental effect.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-02-14-17-13-124": {
+      "q": "**Definition:** mismatch negativity",
+      "a": "",
+      "file": "AWK/Definitionen/mismatch negativity.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-16-26-57-780": {
+      "q": "**Definition:** loudness recruitment",
+      "a": "",
+      "file": "AWK/Definitionen/loudness recruitment.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-20-33-07-588": {
+      "q": "**Definition:** interaurale Laufzeitunterschiede",
+      "a": "Differenz in der Ankunftszeit eines Schallsignals zwischen linkem und rechtem Ohr. Entsteht, weil eine Schallquelle seitlich versetzt näher an einem Ohr liegt. ITDs sind besonders wirksam für die Lokalisation tieffrequenter Schallanteile (< ca. 1.5 kHz).",
+      "file": "AWK/Definitionen/interaurale Laufzeitunterschiede.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-20-34-28-289": {
+      "q": "**Definition:** interaurale Intensitäts",
+      "a": "Differenz im Schalldruckpegel zwischen linkem und rechtem Ohr. Sie entsteht durch den Schallschatten des Kopfes und nimmt mit der Frequenz zu. IIDs/ILDs sind besonders wichtig für die Lokalisation hochfrequenter Schallanteile (> ca. 1.5 kHz).",
+      "file": "AWK/Definitionen/interaurale Intensitäts.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-15-06-20-656": {
+      "q": "**Definition:** homöostatische Plastizität",
+      "a": "",
+      "file": "AWK/Definitionen/homöostatische Plastizität.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-15-20-17-378": {
+      "q": "**Definition:** **dB HL (Hearing Level)**",
+      "a": "dB HL ist eine Bezugsskala, die in der Audiologie verwendet wird, um Hörschwellen in Relation zu altersnormierten durchschnittlichen Hörschwellen gesunder Personen darzustellen.\n\n0 dB HL entspricht dabei **nicht einem physikalischen Nullpunkt**, sondern dem **durchschnittlichen Normalhörniveau**für jede Frequenz. Positive dB-HL-Werte bedeuten eine schlechtere (erhöhte) Hörschwelle, negative Werte eine bessere (niedrigere) Hörschwelle im Vergleich zum Normhörer.",
+      "file": "AWK/Definitionen/hearing level.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-20-40-30-082": {
+      "q": "**Definition:** cone of confusion",
+      "a": "*binaurale Hinweisreize (ITD und ILD) können nicht alle Positionen unterscheiden [[AWK/PDF/2.pdf#page=18&selection=22,0,24,13|18]]*",
+      "file": "AWK/Definitionen/cone of confusion.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-18-51-02-361": {
+      "q": "**Definition:** cABR",
+      "a": "*komplexe auditiven Hirnstammantworten [[AWK/PDF/2.pdf#page=10&selection=28,0,28,37|10]]*  \n\nEEG-Signal, das die präzise, zeitlich synchrone Verarbeitung komplexer Töne im Hirnstamm widerspiegelt. Der Reiz wird so genau abgebildet, dass sein Klang teilweise rekonstruierbar ist. Benötigt viele Wiederholungen wegen geringer Signalstärke.",
+      "file": "AWK/Definitionen/cABR.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-09-13-56-28-286": {
+      "q": "**Definition:** auditives Streaming-Paradigma",
+      "a": "Galopp vs stream",
+      "file": "AWK/Definitionen/auditives Streaming-Paradigma.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-14-57-47-231": {
+      "q": "**Definition:** adäquaten Reiz",
+      "a": "*Unterscheidung von akustischen Halluzinationen über Komplexität (bei Tinnitus eher einfache Geräusche) und Lokalisation (bei Tinnitus im Ohr) [[AWK/PDF/5.pdf#page=21&selection=24,0,28,38|21]]*",
+      "file": "AWK/Definitionen/adäquaten Reiz.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-09-14-51-59-405": {
+      "q": "**Definition:** Verbal transformation effect",
+      "a": "",
+      "file": "AWK/Definitionen/Verbal transformation effect.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-17-54-03-533": {
+      "q": "**Definition:** Transduktion",
+      "a": "- Transduktion bedeutet „Hindurchführung“ \n- Umwandlung eines äußeren Reizes in ein physiologisches Signal.\n*Schwingung -> neuronale Erregung [[AWK/PDF/2.pdf#page=2&selection=30,14,34,18|2]]*",
+      "file": "AWK/Definitionen/Transduktion.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-16-53-37-589": {
+      "q": "**Definition:** Tonotopie",
+      "a": "Zuordnung von Schallfrequenzen zu bestimmten Orten der Basilarmembran: hohe Töne erregen die Basis, tiefe Töne den Apex. (Keine \"Karte\" im Gehirn) #unklar",
+      "file": "AWK/Definitionen/Tonotopie.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-03-11-43-42-453": {
+      "q": "**Definition:** Simultane Gruppierung",
+      "a": "",
+      "file": "AWK/Definitionen/Simultane Gruppierung.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-03-11-43-51-345": {
+      "q": "**Definition:** Sequentielle Gruppierung",
+      "a": "",
+      "file": "AWK/Definitionen/Sequentielle Gruppierung.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-15-10-33-463": {
+      "q": "**Definition:** Schalldruckpegel (SPL)",
+      "a": "Der Schalldruckpegel ist ein logarithmisches Maß, das den effektiven Schalldruck eines Schalls mit einem festgelegten Bezugsschalldruck vergleicht. Er wird in Dezibel (dB SPL) angegeben und beschreibt, wie stark ein Schallereignis den Luftdruck verändert.\n\nFormel:  \n$L_p = 20 \\log_{10}\\left(\\frac{p}{p_0}\\right)$\n\nmit  \n$p_0 = 20\\,\\mu\\text{Pa}$ (Bezugsschalldruck in Luft)",
+      "file": "AWK/Definitionen/Schalldruckpegel.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-15-16-40-253": {
+      "q": "**Definition:** Reintonaudiometrie",
+      "a": "Die Reintonaudiometrie ist ein audiometrisches Verfahren zur Bestimmung der Hörschwellen eines Menschen für einzelne, sinusförmige Töne unterschiedlicher Frequenzen. Dabei werden dem Probanden reine Töne über Kopfhörer (Luftleitung) und ggf. über einen Knochenleitungshörer dargeboten, um die Empfindlichkeit des auditorischen Systems über den gesamten relevanten Frequenzbereich zu erfassen und Hinweise auf Art und Grad einer Hörstörung zu erhalten.",
+      "file": "AWK/Definitionen/Reintonaudiometrie.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-20-15-54-51-996": {
+      "q": "**Definition:** Reichardt-Detektor",
+      "a": "Kleinere Berechnungen kommen häufig in der Kausur dran, siehe: s *[[AWK/Seminar/PDF/2.pdf#page=8&selection=8,0,8,18|8]]* \n#klausurrelevant",
+      "file": "AWK/Definitionen/Reichardt-Detektor.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-12-12-12-54-421": {
+      "q": "**Definition:** Quantisierung",
+      "a": "",
+      "file": "AWK/Definitionen/Quantisierung.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-03-12-41-03-571": {
+      "q": "**Definition:** Picket Fence Effect",
+      "a": "Gibts auditiv und visuell.\n\n*Wenn Lücken mit Rauschen gefüllt sind, wird das Sprachsignal als natürlicher empfunden (wird als durchgehend gehört [[AWK/Seminar/PDF/7.pdf#page=27&selection=4,0,6,50|27]]* \n\n![[Data/anhaenge/7 2.webp]]\n\n[[AWK/Seminar/PDF/7.pdf#page=25&rect=88,69,581,429]]",
+      "file": "AWK/Definitionen/Picket Fence Effect.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-14-07-13-144": {
+      "q": "**Definition:** Phonagnosie",
+      "a": "Phonagnosie bezeichnet die Unfähigkeit, die Identität von Personen anhand ihrer Stimme zu erkennen.",
+      "file": "AWK/Definitionen/Phonagnosie.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-12-11-51-37-639": {
+      "q": "**Definition:** Nyquist-Shannon-Abtasttheorem",
+      "a": "Abtastrate muss Doppelt so groß wie die höchste Frequenzkomponente sein.",
+      "file": "AWK/Definitionen/Nyquist-Shannon-Abtasttheorem.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-12-12-17-19-648": {
+      "q": "**Definition:** Maskierungseffekt",
+      "a": "Maskierungseffekte bewirken beim menschlichen Gehör, dass der Mensch in einem Geräusch bestimmte Frequenzanteile nicht oder nur mit verringerter Sensitivität wahrnehmen kann.",
+      "file": "AWK/Definitionen/Maskierungseffekt.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-09-13-52-57-021": {
+      "q": "**Definition:** Konzept der auditiven Multistabilität",
+      "a": "",
+      "file": "AWK/Definitionen/Konzept der auditiven Multistabilität.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-25-13-53-57-920": {
+      "q": "**Definition:** Kontinuitätsillusion",
+      "a": "",
+      "file": "AWK/Definitionen/Kontinuitätsillusion.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-15-05-35-856": {
+      "q": "**Definition:** Kontinuitätsannahme",
+      "a": "",
+      "file": "AWK/Definitionen/Kontinuitätsannahme.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-14-16-21-43-170": {
+      "q": "**Definition:** Isophone",
+      "a": "*Kurven gleicher Lautstärke (psychisch) [[AWK/PDF/3.pdf#page=21&selection=32,0,38,10|21]]* \n![[Data/anhaenge/3 1.webp]]\n\n[[AWK/PDF/3.pdf#page=21&rect=85,65,671,421]]",
+      "file": "AWK/Definitionen/Isophone.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-20-05-33-033": {
+      "q": "**Definition:** Hörbahn",
+      "a": "Die Hörbahn leitet akustische Informationen vom Innenohr über den Hörnerv und verschiedene Hirnstammkerne bis zum auditiven Cortex. Eine frühe Station davon ist die **Hirnstammantwort**.",
+      "file": "AWK/Definitionen/Hörbahn.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-12-12-13-09-421": {
+      "q": "**Definition:** Downsampling",
+      "a": "In digital signal processing, downsampling, subsampling, compression, and decimation are terms associated with the process of resampling in a multi-rate digital signal processing system.",
+      "file": "AWK/Definitionen/Downsampling.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-05-11-54-50-658": {
+      "q": "**Definition:** Dirac-Puls",
+      "a": "Die Impulsoszillometrie ist ein Verfahren zur mechanischen Analyse der Atmung (Lungenfunktionsuntersuchung) und dient insbesondere zur Bestimmung des Atemwegswiderstandes.",
+      "file": "AWK/Definitionen/Dirac-Puls.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-14-24-23-365": {
+      "q": "**Definition:** Cocktail-Party-Problem",
+      "a": "The cocktail party effect refers to a phenomenon wherein the brain focuses a person's attention on a particular stimulus, usually auditory.",
+      "file": "AWK/Definitionen/Cocktail-Party-Problem.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-17-04-43-254": {
+      "q": "**Definition:** Basilarmembran",
+      "a": "Elastische Membran in der Cochlea, die ortsabhängig auf unterschiedliche Frequenzen schwingt und damit die Grundlage der Tonotopie bildet.",
+      "file": "AWK/Definitionen/Basilarmembran.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-20-46-34-483": {
+      "q": "**Definition:** Azimut",
+      "a": "Horizontale Ebene (Hören)\n![[Data/anhaenge/2 1.webp]]\n\n[[AWK/PDF/2.pdf#page=21&rect=399,157,787,445]]",
+      "file": "AWK/Definitionen/Azimut.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-12-03-11-26-47-622": {
+      "q": "**Definition:** Auditive Szenenanalyse",
+      "a": "",
+      "file": "AWK/Definitionen/Auditive Szenenanalyse.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-11-14-00-32-928": {
+      "q": "**Definition:** Audiogramm",
+      "a": "Ein Tonaudiogramm entsteht durch Messung des subjektiven Hörvermögens für Töne, also der frequenzabhängigen Hörempfindlichkeit eines Menschen.",
+      "file": "AWK/Definitionen/Audiogramm.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-18-14-08-35-619": {
+      "q": "**Definition:** Amusikalität",
+      "a": "Happy birthday einmal mit und einmal ohne text. Wenn mit text erkannt wird ohne aber nicht -> Amusikalität",
+      "file": "AWK/Definitionen/Amusikalität.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-12-12-02-38-095": {
+      "q": "**Definition:** Aliasing",
+      "a": "In signal processing and related disciplines, aliasing is a phenomenon that a reconstructed signal from samples of the original signal contains low frequency components that are not present in the original one.",
+      "file": "AWK/Definitionen/Aliasing.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
+    },
+    "2025-11-13-18-49-04-285": {
+      "q": "**Definition:** ABR",
+      "a": "ABR\n*auditory brainstem responses (ABR) [[AWK/PDF/2.pdf#page=9&selection=28,9,62,5|9]]* \n*auditiven Hirnstammantworten [[AWK/PDF/2.pdf#page=10&selection=26,16,26,44|10]]*",
+      "file": "AWK/Definitionen/ABR.md",
+      "starred": false,
+      "clicks": {},
+      "likes": {},
+      "dislikes": {}
     }
   },
   "settings": {
